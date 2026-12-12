@@ -13,9 +13,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install Lazarus and Free Pascal
+      - name: Install Lazarus 2.2.6 and Free Pascal 3.2.2
         shell: pwsh
-        run: choco install lazarus --yes --no-progress
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'lazarus-2.2.6-fpc-3.2.2-win64.exe'
+          $url = 'https://sourceforge.net/projects/lazarus/files/Lazarus%20Windows%2064%20bits/Lazarus%202.2.6/lazarus-2.2.6-fpc-3.2.2-win64.exe/download'
+          Invoke-WebRequest -Uri $url -OutFile $installer
+          $process = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\lazarus' -Wait -PassThru
+          if ($process.ExitCode -ne 0) { throw "Lazarus installer failed with exit code $($process.ExitCode)" }
 
       - name: Locate Lazarus tools
         shell: pwsh

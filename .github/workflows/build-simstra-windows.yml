@@ -33,7 +33,7 @@ jobs:
         shell: pwsh
         run: |
           $package = Resolve-Path '.\simstra\rs232\rs232portpackage.lpk' -ErrorAction Stop
-          & $env:LAZBUILD "--add-package-link=$($package.Path)"
+          & $env:LAZBUILD --add-package-link $package.Path
           if ($LASTEXITCODE -ne 0) { throw "Could not register RS232PortPackage (exit code $LASTEXITCODE)" }
 
       - name: Build Win64 application

@@ -17,9 +17,16 @@ jobs:
         shell: pwsh
         run: |
           $installer = Join-Path $env:RUNNER_TEMP 'lazarus-2.2.6-fpc-3.2.2-win64.exe'
-          $url = 'https://sourceforge.net/projects/lazarus/files/Lazarus%20Windows%2064%20bits/Lazarus%202.2.6/lazarus-2.2.6-fpc-3.2.2-win64.exe/download'
+          $url = 'https://download.lazarus-ide.org/Lazarus%20Windows%2064%20bits/Lazarus%202.2.6/lazarus-2.2.6-fpc-3.2.2-win64.exe'
           Invoke-WebRequest -Uri $url -OutFile $installer
-          $process = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/DIR=C:\lazarus' -Wait -PassThru
+          if (-not (Test-Path $installer)) { throw 'Lazarus installer download did not create a file.' }
+          $file = Get-Item $installer
+          if ($file.Length -lt 150MB) { throw "Lazarus installer is too small ($($file.Length) bytes); download may be an HTML error page." }
+          $hash = (Get-FileHash $installer -Algorithm SHA256).Hash.ToLowerInvariant()
+          $expected = '97461dfe6e282b172f33b80b00d771f2780b2d76bd346beccc43bc98e1a80a8d'
+          if ($hash -ne $expected) { throw "Lazarus installer SHA256 mismatch: $hash" }
+          Write-Host "Verified Lazarus installer ($($file.Length) bytes, SHA256 $hash)"
+          $process = Start-Process -FilePath $installer -ArgumentList '/VERYSILENT','/SUPPRESSMSGBOXES','/NORESTART','/SP-','/DIR=C:\lazarus' -Wait -PassThru
           if ($process.ExitCode -ne 0) { throw "Lazarus installer failed with exit code $($process.ExitCode)" }
 
       - name: Locate Lazarus tools

@@ -1,0 +1,107 @@
+object InterlockingSignalDeviceListForm: TInterlockingSignalDeviceListForm
+  Left = 2344
+  Height = 656
+  Top = 176
+  Width = 1040
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/InterlockingSignalDeviceListForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Светофоры'
+  ClientHeight = 656
+  ClientWidth = 1040
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object SignalDeviceListGroupBox: TGroupBox
+    Left = 8
+    Height = 640
+    Top = 8
+    Width = 216
+    Caption = 'Светофоры:'
+    ClientHeight = 620
+    ClientWidth = 214
+    TabOrder = 0
+    object SignalDeviceListBox: TListBox
+      Left = 8
+      Height = 600
+      Top = 9
+      Width = 200
+      Color = clBlack
+      DoubleBuffered = True
+      ExtendedSelect = False
+      Font.Color = 8388511
+      Font.Height = 16
+      Font.Name = 'DejaVu Sans Mono'
+      Font.Style = [fsBold]
+      IntegralHeight = True
+      ItemHeight = 23
+      OnClick = SignalDeviceListBoxClick
+      OnDrawItem = SignalDeviceListBoxDrawItem
+      ParentDoubleBuffered = False
+      ParentFont = False
+      ScrollWidth = 198
+      Style = lbOwnerDrawFixed
+      TabOrder = 0
+      TopIndex = -1
+    end
+  end
+  object InfoGroupBox: TGroupBox
+    Left = 232
+    Height = 640
+    Top = 8
+    Width = 616
+    Caption = 'Информация:'
+    ClientHeight = 620
+    ClientWidth = 614
+    TabOrder = 1
+    object InfoListBox: TListBox
+      Left = 8
+      Height = 600
+      Top = 8
+      Width = 600
+      Color = clBlack
+      DoubleBuffered = True
+      ExtendedSelect = False
+      Font.Color = 8388511
+      Font.Height = 16
+      Font.Name = 'DejaVu Sans Mono'
+      Font.Style = [fsBold]
+      IntegralHeight = True
+      ItemHeight = 0
+      ParentDoubleBuffered = False
+      ParentFont = False
+      ScrollWidth = 598
+      TabOrder = 0
+      TopIndex = -1
+    end
+  end
+  object HighLightButton: TButton
+    Left = 864
+    Height = 32
+    Top = 552
+    Width = 160
+    Caption = 'Показать'
+    Enabled = False
+    OnClick = HighLightButtonClick
+    TabOrder = 2
+  end
+  object CloseButton: TButton
+    Left = 864
+    Height = 32
+    Top = 608
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 3
+  end
+  object SignalDeviceImage: TImage
+    Left = 864
+    Height = 496
+    Top = 32
+    Width = 160
+  end
+end

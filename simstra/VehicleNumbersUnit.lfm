@@ -1,0 +1,63 @@
+object VehicleNumbersForm: TVehicleNumbersForm
+  Left = 2668
+  Height = 224
+  Top = 336
+  Width = 432
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/VehicleNumbersForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  BorderWidth = 8
+  Caption = 'Расчёт контрольного знака'
+  ClientHeight = 224
+  ClientWidth = 432
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object CloseButton: TButton
+    Left = 336
+    Height = 32
+    Top = 176
+    Width = 80
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 0
+  end
+  object AutoCorrectCheckBox: TCheckBox
+    Left = 16
+    Height = 21
+    Top = 144
+    Width = 338
+    Caption = 'Рассчитывать контрольный знак автоматически'
+    Checked = True
+    OnChange = AutoCorrectCheckBoxChange
+    State = cbChecked
+    TabOrder = 1
+  end
+  object Number8Label: TLabel
+    Left = 16
+    Height = 19
+    Top = 24
+    Width = 118
+    Caption = '8-значный номер:'
+    ParentColor = False
+  end
+  object Number12Label: TLabel
+    Left = 16
+    Height = 19
+    Top = 64
+    Width = 126
+    Caption = '12-значный номер:'
+    ParentColor = False
+  end
+  object Number6Label: TLabel
+    Left = 16
+    Height = 19
+    Top = 104
+    Width = 125
+    Caption = 'Код ЕСР или ЕТСНГ:'
+    ParentColor = False
+  end
+end

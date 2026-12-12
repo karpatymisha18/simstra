@@ -1,0 +1,52 @@
+name: Build Simstra for Windows
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install Lazarus and Free Pascal
+        shell: pwsh
+        run: choco install lazarus --yes --no-progress
+
+      - name: Locate Lazarus tools
+        shell: pwsh
+        run: |
+          $lazbuild = Get-ChildItem 'C:\lazarus' -Filter lazbuild.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $lazbuild) { throw 'lazbuild.exe was not found after installing Lazarus.' }
+          $fpc = Get-ChildItem 'C:\lazarus' -Filter ppcx64.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $fpc) { throw '64-bit Free Pascal compiler ppcx64.exe was not found.' }
+          "LAZBUILD=$($lazbuild.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "FPCEXE=$($fpc.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+
+      - name: Build Win64 application
+        shell: pwsh
+        run: |
+          & $env:LAZBUILD --build-all --os=win64 --cpu=x86_64 --widgetset=win32 .\simstra\simstra.lpi
+          if ($LASTEXITCODE -ne 0) { throw "Lazarus build failed with exit code $LASTEXITCODE" }
+
+      - name: Locate and verify EXE
+        shell: pwsh
+        run: |
+          $exe = Get-ChildItem .\simstra -Filter simstra.exe -Recurse -File | Select-Object -First 1
+          if (-not $exe) { throw 'Build completed but simstra.exe was not found.' }
+          $bytes = [IO.File]::ReadAllBytes($exe.FullName)
+          if ($bytes.Length -lt 2 -or $bytes[0] -ne 0x4D -or $bytes[1] -ne 0x5A) { throw 'Output is not a Windows PE executable.' }
+          Write-Host "Windows executable: $($exe.FullName) ($($exe.Length) bytes)"
+
+      - name: Upload Windows executable
+        uses: actions/upload-artifact@v4
+        with:
+          name: Simstra-Windows-x64
+          path: |
+            simstra/**/simstra.exe
+            simstra/simstra.exe
+          if-no-files-found: error

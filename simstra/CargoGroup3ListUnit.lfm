@@ -1,0 +1,45 @@
+object CargoGroup3ListForm: TCargoGroup3ListForm
+  Left = 2323
+  Height = 680
+  Top = 148
+  Width = 1128
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Позиции тарифных групп'
+  ClientHeight = 680
+  ClientWidth = 1128
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object CargoGroup3ListBox: TListBox
+    Left = 16
+    Height = 600
+    Top = 16
+    Width = 1096
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnDrawItem = CargoGroup3ListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 1094
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 952
+    Height = 32
+    Top = 632
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+end

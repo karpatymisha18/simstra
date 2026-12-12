@@ -1,0 +1,101 @@
+object PowerPanelListForm: TPowerPanelListForm
+  Left = 2275
+  Height = 624
+  Top = 140
+  Width = 1088
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Панели питания'
+  ClientHeight = 624
+  ClientWidth = 1088
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object PowerPanelListBox: TListBox
+    Left = 16
+    Height = 480
+    Top = 16
+    Width = 1056
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnClick = PowerPanelListBoxClick
+    OnDrawItem = PowerPanelListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 1054
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object RefreshButton: TButton
+    Left = 912
+    Height = 32
+    Top = 520
+    Width = 160
+    Caption = 'Обновить'
+    OnClick = RefreshButtonClick
+    TabOrder = 1
+  end
+  object CloseButton: TButton
+    Left = 912
+    Height = 32
+    Top = 576
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 2
+  end
+  object ControlGroupBox: TGroupBox
+    Left = 16
+    Height = 88
+    Top = 520
+    Width = 872
+    Caption = 'Управление'
+    ClientHeight = 68
+    ClientWidth = 870
+    TabOrder = 3
+    object Feeder1CheckBox: TCheckBox
+      Left = 32
+      Height = 21
+      Top = 24
+      Width = 79
+      Caption = 'Фидер 1'
+      OnClick = FeederCheckBoxClick
+      TabOrder = 0
+    end
+    object Feeder2CheckBox: TCheckBox
+      Left = 176
+      Height = 21
+      Top = 24
+      Width = 79
+      Caption = 'Фидер 2'
+      OnClick = FeederCheckBoxClick
+      TabOrder = 1
+    end
+    object Feeder3CheckBox: TCheckBox
+      Left = 320
+      Height = 21
+      Top = 24
+      Width = 79
+      Caption = 'Фидер 3'
+      OnClick = FeederCheckBoxClick
+      TabOrder = 2
+    end
+    object DischargeBatteryButton: TButton
+      Left = 472
+      Height = 32
+      Top = 16
+      Width = 160
+      Caption = 'Разрядить батарею'
+      OnClick = DischargeBatteryButtonClick
+      TabOrder = 3
+    end
+  end
+end

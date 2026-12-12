@@ -1,0 +1,47 @@
+object OversizedIRJListForm: TOversizedIRJListForm
+  Left = 2356
+  Height = 880
+  Top = 102
+  Width = 648
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/OversizedIRJListForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Негабаритные стыки'
+  ClientHeight = 880
+  ClientWidth = 648
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object OversizedIRJListBox: TListBox
+    Left = 16
+    Height = 800
+    Top = 16
+    Width = 616
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnDrawItem = OversizedIRJListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 614
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 472
+    Height = 32
+    Top = 832
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+end

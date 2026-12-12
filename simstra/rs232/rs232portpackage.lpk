@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <Package Version="5">
+    <PathDelim Value="\"/>
+    <Name Value="RS232PortPackage"/>
+    <Type Value="RunAndDesignTime"/>
+    <Author Value="Alex (ModRW.ru)"/>
+    <CompilerOptions>
+      <Version Value="11"/>
+      <PathDelim Value="\"/>
+      <SearchPaths>
+        <OtherUnitFiles Value="."/>
+        <UnitOutputDirectory Value="lib\$(TargetCPU)-$(TargetOS)"/>
+      </SearchPaths>
+    </CompilerOptions>
+    <Description Value="RS232Port package"/>
+    <License Value="BSD 1-Clause License"/>
+    <Version Major="1" Minor="1"/>
+    <Files Count="8">
+      <Item1>
+        <Filename Value="rs232port.pas"/>
+        <HasRegisterProc Value="True"/>
+        <UnitName Value="RS232Port"/>
+      </Item1>
+      <Item2>
+        <Filename Value="rs232common.inc"/>
+        <UnitName Value="rs232common"/>
+      </Item2>
+      <Item3>
+        <Filename Value="rs232except.pas"/>
+        <UnitName Value="RS232Except"/>
+      </Item3>
+      <Item4>
+        <Filename Value="rs232names.pas"/>
+        <UnitName Value="RS232Names"/>
+      </Item4>
+      <Item5>
+        <Filename Value="rs232thread.pas"/>
+        <UnitName Value="RS232Thread"/>
+      </Item5>
+      <Item6>
+        <Filename Value="rs232write.pas"/>
+        <UnitName Value="RS232Write"/>
+      </Item6>
+      <Item7>
+        <Filename Value="rs232read.pas"/>
+        <UnitName Value="RS232Read"/>
+      </Item7>
+      <Item8>
+        <Filename Value="rs232signals.pas"/>
+        <UnitName Value="RS232Signals"/>
+      </Item8>
+    </Files>
+    <CompatibilityMode Value="True"/>
+    <RequiredPkgs Count="2">
+      <Item1>
+        <PackageName Value="LCL"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="FCL"/>
+      </Item2>
+    </RequiredPkgs>
+    <UsageOptions>
+      <CustomOptions Value="-dUseCThreads"/>
+      <UnitPath Value="$(PkgOutDir)"/>
+    </UsageOptions>
+    <PublishOptions>
+      <Version Value="2"/>
+    </PublishOptions>
+    <CustomOptions Items="ExternHelp" Version="2">
+      <_ExternHelp Items="Count"/>
+    </CustomOptions>
+  </Package>
+</CONFIG>

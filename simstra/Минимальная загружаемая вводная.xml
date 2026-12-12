@@ -1,0 +1,1334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Game ID="-1" Flags="$0003" ProgramBuild="0838">
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- //                                                                            // -->
+  <!-- //  Этот файл - часть проекта Simstra.                                        // -->
+  <!-- //  Файл вводной «».                                                          // -->
+  <!-- //                                                                            // -->
+  <!-- //  copyright © 2011-2024 Timas S. Adamaitis <trainmania@yandex.ru>           // -->
+  <!-- //                                                                            // -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <!-- //                                                                            // -->
+  <!-- //  Данная программа является свободным программным обеспечением. Вы вправе   // -->
+  <!-- //  распространять её и/или модифицировать в соответствии с условиями версии  // -->
+  <!-- //  3 либо более поздней версии Стандартной Общественной Лицензии GNU,        // -->
+  <!-- //  опубликованной Free Software Foundation.                                  // -->
+  <!-- //                                                                            // -->
+  <!-- //  Я создаю и распространяю эту программу в надежде на то, что она будет     // -->
+  <!-- //  вам полезной, однако НЕ ПРЕДОСТАВЛЯЮ НА НЕЁ НИКАКИХ ГАРАНТИЙ, в том       // -->
+  <!-- //  числе ГАРАНТИИ ТОВАРНОГО СОСТОЯНИЯ ПРИ ПРОДАЖЕ и ПРИГОДНОСТИ ДЛЯ          // -->
+  <!-- //  ИСПОЛЬЗОВАНИЯ В КОНКРЕТНЫХ ЦЕЛЯХ. Для получения более подробной           // -->
+  <!-- //  информации ознакомьтесь со Стандартной Общественной Лицензией GNU.        // -->
+  <!-- //                                                                            // -->
+  <!-- //  Копия Стандартной Общественной Лицензии GNU доступна в Интернете по       // -->
+  <!-- //  адресу: <http://www.gnu.org/copyleft/gpl.html>. Вы также можете получить  // -->
+  <!-- //  экземпляр в Free Software Foundation, Inc., 51 Franklin Street - Fifth    // -->
+  <!-- //  Floor, Boston, MA 02110-1335, USA.                                        // -->
+  <!-- //                                                                            // -->
+  <!-- //////////////////////////////////////////////////////////////////////////////// -->
+  <Environment Flags="$00000000" FrameCounter="-1" ConsistLengthNominalUnit="13.92" AutoPauseInterval="10" MapUpdateMod="100">
+    <RoomSpeaker Flags="$00000000" X="" Y="" Z="" NextSample="0">
+      <RoomSpeakerSampleList>
+        <!-- Сигналы точного времени - 00:59:59:950 -->
+        <RoomSpeakerSample ID="0" BufferID="0" StartTime="0.04166608796296"/>
+        <!-- Сигналы точного времени - 01:59:59:950 -->
+        <RoomSpeakerSample ID="1" BufferID="0" StartTime="0.08333275462963"/>
+        <!-- Сигналы точного времени - 02:59:59:950 -->
+        <RoomSpeakerSample ID="2" BufferID="0" StartTime="0.12499942129630"/>
+        <!-- Сигналы точного времени - 03:59:59:950 -->
+        <RoomSpeakerSample ID="3" BufferID="0" StartTime="0.16666608796296"/>
+        <!-- Сигналы точного времени - 04:59:59:950 -->
+        <RoomSpeakerSample ID="4" BufferID="0" StartTime="0.20833275462963"/>
+        <!-- Сигналы точного времени - 05:59:59:950 -->
+        <RoomSpeakerSample ID="5" BufferID="0" StartTime="0.24999942129630"/>
+        <!-- Сигналы точного времени - 06:59:59:950 -->
+        <RoomSpeakerSample ID="6" BufferID="0" StartTime="0.29166608796296"/>
+        <!-- Сигналы точного времени - 07:59:59:950 -->
+        <RoomSpeakerSample ID="7" BufferID="0" StartTime="0.33333275462963"/>
+        <!-- Сигналы точного времени - 08:59:59:950 -->
+        <RoomSpeakerSample ID="8" BufferID="0" StartTime="0.37499942129630"/>
+        <!-- Сигналы точного времени - 09:59:59:950 -->
+        <RoomSpeakerSample ID="9" BufferID="0" StartTime="0.41666608796296"/>
+        <!-- Сигналы точного времени - 10:59:59:950 -->
+        <RoomSpeakerSample ID="10" BufferID="0" StartTime="0.45833275462963"/>
+        <!-- Сигналы точного времени - 11:59:59:950 -->
+        <RoomSpeakerSample ID="11" BufferID="0" StartTime="0.49999942129630"/>
+        <!-- Сигналы точного времени - 12:59:59:950 -->
+        <RoomSpeakerSample ID="12" BufferID="0" StartTime="0.54166608796296"/>
+        <!-- Сигналы точного времени - 13:59:59:950 -->
+        <RoomSpeakerSample ID="13" BufferID="0" StartTime="0.58333275462963"/>
+        <!-- Сигналы точного времени - 14:59:59:950 -->
+        <RoomSpeakerSample ID="14" BufferID="0" StartTime="0.62499942129630"/>
+        <!-- Сигналы точного времени - 15:59:59:950 -->
+        <RoomSpeakerSample ID="15" BufferID="0" StartTime="0.66666608796296"/>
+        <!-- Сигналы точного времени - 16:59:59:950 -->
+        <RoomSpeakerSample ID="16" BufferID="0" StartTime="0.70833275462963"/>
+        <!-- Сигналы точного времени - 17:59:59:950 -->
+        <RoomSpeakerSample ID="17" BufferID="0" StartTime="0.74999942129630"/>
+        <!-- Сигналы точного времени - 18:59:59:950 -->
+        <RoomSpeakerSample ID="18" BufferID="0" StartTime="0.79166608796296"/>
+        <!-- Сигналы точного времени - 19:59:59:950 -->
+        <RoomSpeakerSample ID="19" BufferID="0" StartTime="0.83333275462963"/>
+        <!-- Сигналы точного времени - 20:59:59:950 -->
+        <RoomSpeakerSample ID="20" BufferID="0" StartTime="0.87499942129630"/>
+        <!-- Сигналы точного времени - 21:59:59:950 -->
+        <RoomSpeakerSample ID="21" BufferID="0" StartTime="0.91666608796296"/>
+        <!-- Сигналы точного времени - 22:59:59:950 -->
+        <RoomSpeakerSample ID="22" BufferID="0" StartTime="0.95833275462963"/>
+        <!-- Сигналы точного времени - 23:59:59:950 -->
+        <RoomSpeakerSample ID="23" BufferID="0" StartTime="0.99999942129630"/>
+      </RoomSpeakerSampleList>
+    </RoomSpeaker>
+    <Astronomy Latitude="55.024169" Longitude="60.133017" GMT="2" PultAzimuth=""/>
+    <CodeTransmitter>
+      <!-- Зелёный -->
+      <CodeDisk ID="0" Flags="$036F036F036F036F"/>
+      <!-- Жёлтый -->
+      <CodeDisk ID="1" Flags="$01EF01EF01EF01EF"/>
+      <!-- КЖ -->
+      <CodeDisk ID="2" Flags="$0303030303030303"/>
+    </CodeTransmitter>
+    <InventoryStorageList>
+    </InventoryStorageList>
+  </Environment>
+  <SafetyOffice>
+    <ViolationList>
+    </ViolationList>
+    <SwitchReportList>
+    </SwitchReportList>
+  </SafetyOffice>
+  <Map Flags="$0001" PositionX="-10" MinLeft="-10" MaxRight="350" ApproachArrowTileListID="23">
+    <StationYardTabList>
+    </StationYardTabList>
+    <ApproachList>
+    </ApproachList>
+    <MapLineList>
+    </MapLineList>
+    <SignalList>
+    </SignalList>
+    <SwitchList>
+    </SwitchList>
+  </Map>
+  <Communicator LastMessage="1" LastMessageText="" MaxLines="100">
+    <Talks>
+      <Telephone ID="0" Flags="$0001" SelectedWorker="-1"/>
+      <TrainRadio ID="1" Flags="$0001" SelectedWorker="-1" RadioDistance="10000"/>
+      <ShuntingRadio ID="2" Flags="$0001" SelectedWorker="-1" RadioDistance="3000"/>
+      <TalkOnPost ID="3" Flags="$0001" SelectedWorker="-1"/>
+      <LoudSpeakingTalk ID="4" Flags="$0000" SelectedWorker="-1"/>
+    </Talks>
+  </Communicator>
+  <TrackLayout>
+    <TrackCircuitList>
+    </TrackCircuitList>
+    <SubSectionList>
+    </SubSectionList>
+    <TrackNodeList>
+    </TrackNodeList>
+    <WeighBridgeList>
+    </WeighBridgeList>
+    <GateList>
+    </GateList>
+    <DerailerList>
+    </DerailerList>
+    <TrackList>
+    </TrackList>
+  </TrackLayout>
+  <CargoModel>
+    <ToponymList>
+    </ToponymList>
+    <PlatformList>
+    </PlatformList>
+    <PlatformItemList>
+    </PlatformItemList>
+  </CargoModel>
+  <MainModel>
+    <MainStructure Flags="$0000" SubDivisionPowerPanel="" Yard="0" FlasherRelay="3">
+      <FeederPanel Flags="$0000" X="20" Y="20"/>
+    </MainStructure>
+    <WorkerList>
+      <!-- ДСП -->
+      <!-- ДСП Тимасовская -->
+      <Worker ID="0" Flags="$0000" LastMessage="0" Surname="Разработчик" FirstName="Автор" LastName="Программы"
+      SurnameGenitiveCase="Разработчика" SurnameDativeCase="Разработчику"
+      WorkPlace="0" WorkerPost="0" PostText=" Тимасовская"/>
+      <!-- Оператор -->
+      <Pedestrain ID="1" Flags="$0003" LastMessage="4" Surname="Маас" FirstName="Татьяна" LastName="Александровна"
+      SurnameGenitiveCase="Маас" SurnameDativeCase="Маас"
+      WorkPlace="0" WirkerPost="1" PostText=" при ДСП"
+      CurrentPointX="0" CurrentPointY="30" DestinationPointX="0" DestinationPointY="30"
+      PreviuosPointX="0" PreviuosPointY="30" PedestrainSpeed="1.08"/>
+    </WorkerList>
+    <WorkPlaceList>
+      <WorkPlace ID="0" Flags="$0000" Name="Пост ЭЦ" PowerPanel="0" CommunicationType="0"
+      BasePointX="0" BasePointY="30">
+        <WorkerList>
+          <Worker ID="0"/>
+          <Worker ID="1"/>
+        </WorkerList>
+      </WorkPlace>
+    </WorkPlaceList>
+    <TrainCategoryList>
+    </TrainCategoryList>
+    <DispatcherAreaList>
+    </DispatcherAreaList>
+    <SignalDeviceList>
+    </SignalDeviceList>
+    <CodeReceiverList>
+    </CodeReceiverList>
+    <YardList>
+      <StationYard ID="0" Flags="$0008" Name="Тимасовская-1" Worker="0" DispatcherArea="0"
+      PowerPanel="0">
+        <TimeTableLineList>
+        </TimeTableLineList>
+      </StationYard>
+    </YardList>
+    <TimeTableLineList>
+    </TimeTableLineList>
+    <AmmeterList>
+    </AmmeterList>
+    <CounterList>
+    </CounterList>
+    <DepartureIndicatorList>
+    </DepartureIndicatorList>
+    <TokenItemList>
+    </TokenItemList>
+    <InductorList>
+    </InductorList>
+    <TokenInstrumentList>
+    </TokenInstrumentList>
+    <BannerList>
+    </BannerList>
+    <TokenItemSpriteList>
+    </TokenItemSpriteList>
+    <RelayStateListList>
+    </RelayStateListList>
+    <FlankProtectionList>
+    </FlankProtectionList>
+    <SectionList>
+    </SectionList>
+    <IndicationGroupList>
+    </IndicationGroupList>
+    <PowerPanelList>
+      <PowerPanelWithDiesel ID="0" Flags="$00000001" Name="Тимасовская-1: пост ЭЦ" SwitchTrailSoundTimingDevice="0" FuseRating="25">
+        <Battery Flags="$0000" BatteryCapacity="18000000" BatteryValue="17640853" ChargingValue="250" DischargingValue="100"/>
+        <Diesel Flags="$0000" FuelCapacity="0.7" FuelLimit="0.05" FuelLifeTime="0.69"/>
+        <FeederList>
+          <Feeder ID="0" Flags="$0003"/>
+          <Feeder ID="1" Flags="$0001"/>
+        </FeederList>
+        <PowerPanelList>
+        </PowerPanelList>
+      </PowerPanelWithDiesel>
+      <PowerPanel ID="1" Flags="$00000000" Name="Тимасовская-2">
+        <FeederList>
+          <Feeder ID="0" Flags="$0003"/>
+        </FeederList>
+        <PowerPanelList>
+        </PowerPanelList>
+      </PowerPanel>
+      <PowerPanelWithDiesel ID="2" Flags="$00000001" Name="НОД-1">
+        <Battery Flags="$0000" BatteryCapacity="18000000" BatteryValue="18000000" ChargingValue="250" DischargingValue="1000"/>
+        <Diesel Flags="$0000" FuelCapacity="0.7" FuelLimit="0.05" FuelLifeTime="0.69"/>
+        <FeederList>
+          <Feeder ID="0" Flags="$0003"/>
+          <Feeder ID="1" Flags="$0001"/>
+        </FeederList>
+        <PowerPanelList>
+        </PowerPanelList>
+      </PowerPanelWithDiesel>
+    </PowerPanelList>
+    <SealList>
+    </SealList>
+    <PadlockList>
+    </PadlockList>
+    <CrankHandleList>
+    </CrankHandleList>
+    <CrossingList>
+    </CrossingList>
+    <LockingConditionList>
+    </LockingConditionList>
+    <RelayList>
+    </RelayList>
+    <MotorList>
+    </MotorList>
+    <SwitchGearList>
+    </SwitchGearList>
+    <RouteBlockList>
+    </RouteBlockList>
+    <RouteList>
+    </RouteList>
+    <StaticRouteList>
+    </StaticRouteList>
+    <AutoRouteList>
+    </AutoRouteList>
+    <SignalRelayList>
+    </SignalRelayList>
+    <SectionGroupList>
+    </SectionGroupList>
+    <RelayGroupList>
+    </RelayGroupList>
+    <PowerBranchList>
+    </PowerBranchList>
+    <ECList>
+    </ECList>
+    <TimingDeviceList>
+    </TimingDeviceList>
+    <FrequencyChannelList>
+    </FrequencyChannelList>
+    <ClockList>
+    </ClockList>
+    <SpawnerList>
+    </SpawnerList>
+    <DepotList>
+    </DepotList>
+    <CrewList>
+    </CrewList>
+    <ServicePointList>
+    </ServicePointList>
+    <ConsistList LastViewedConsist="-1">
+    </ConsistList>
+  </MainModel>
+  <Tasks/>
+  <TimeTable X="-10" Y="0" LeftSize="168" SelectedPage="0" StartDate="33756" StartHour="0" VisibleHours="6" DrawAllTrains="false" ShowVerticals="true" DrawNicks="true" EqualTracks="false" ShowDigits="true" ShowDigit0="false" NoDeselectTrainPath="true" ShowVerticalTrainPathes="false" DrawNumbersOnYard="true"/>
+  <ColoredNoteBook Flags="$0000" NewColorIndex="0" CursorPosition="0">
+    <ColorList>
+      <!-- Строка 0 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 1 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 2 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 3 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 4 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 5 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 6 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 7 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 8 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 9 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 10 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 11 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 12 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 13 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 14 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 15 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 16 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 17 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 18 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 19 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 20 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 21 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 22 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 23 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <!-- Строка 24 -->
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+      <Color ID="$20000000"/>
+    </ColorList>
+  </ColoredNoteBook>
+  <Pult Flags="$0000A7D1" BasicColor="$003F6F4F" Deviation="0" Width="210" Height="40" TextColor="$00BFBFBF"
+  PultShieldColor="$008D8B7A" PultShieldTextColor="$00000000" CounterOverflowValue="950" DistanceToPult="2"
+  ClickSoundConfig="0" IRJSpriteType="0">
+    <BlurredColor TextColor="$00636363" Deviation="2.5"/>
+    <ShowCase Flags="$0000">
+    </ShowCase>
+    <SpriteList>
+    </SpriteList>
+    <PultCellList>
+    </PultCellList>
+  </Pult>
+</Game>

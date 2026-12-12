@@ -1,0 +1,47 @@
+object LockingConditionListForm: TLockingConditionListForm
+  Left = 2412
+  Height = 280
+  Top = 131
+  Width = 648
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/LockingConditionListForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Усиленное замыкание стрелок'
+  ClientHeight = 280
+  ClientWidth = 648
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object LockingConditionListBox: TListBox
+    Left = 16
+    Height = 200
+    Top = 16
+    Width = 616
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnDrawItem = LockingConditionListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 614
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 472
+    Height = 32
+    Top = 232
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+end

@@ -1,0 +1,86 @@
+object InterlockingSealsForm: TInterlockingSealsForm
+  Left = 2352
+  Height = 648
+  Top = 116
+  Width = 1048
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Ведомость пломб'
+  ClientHeight = 648
+  ClientWidth = 1048
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object SealListBox: TListBox
+    Left = 16
+    Height = 480
+    Top = 16
+    Width = 1016
+    Color = clBlack
+    DoubleBuffered = True
+    ExtendedSelect = False
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnClick = SealListBoxClick
+    OnDblClick = SealListBoxDblClick
+    OnDrawItem = SealListBoxDrawItem
+    ParentDoubleBuffered = False
+    ParentFont = False
+    ScrollWidth = 1014
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 872
+    Height = 32
+    Top = 600
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+  object BreakSealButton: TButton
+    Left = 872
+    Height = 32
+    Top = 520
+    Width = 160
+    Caption = 'Сорвать пломбу'
+    Enabled = False
+    OnClick = BreakSealButtonClick
+    TabOrder = 2
+  end
+  object InfoGroupBox: TGroupBox
+    Left = 16
+    Height = 104
+    Top = 520
+    Width = 448
+    Caption = 'Информация'
+    ClientHeight = 84
+    ClientWidth = 446
+    TabOrder = 3
+    object Label1: TLabel
+      Left = 24
+      Height = 19
+      Top = 16
+      Width = 148
+      Caption = 'Всего пломб по описи:'
+      ParentColor = False
+    end
+    object Label2: TLabel
+      Left = 24
+      Height = 19
+      Top = 56
+      Width = 288
+      Caption = 'Фактически пломб на аппарате управления:'
+      ParentColor = False
+    end
+  end
+end

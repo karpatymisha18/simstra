@@ -1,0 +1,17 @@
+object AboutForm: TAboutForm
+  Left = 2384
+  Height = 312
+  Top = 364
+  Width = 1024
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/AboutForm.html'
+  AutoSize = True
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'О программе'
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+end

@@ -1,0 +1,41 @@
+object MapForm: TMapForm
+  Left = 2320
+  Height = 768
+  Top = 116
+  Width = 1024
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/MapForm.html'
+  BorderIcons = [biSystemMenu]
+  Caption = 'Карта участка'
+  ClientHeight = 768
+  ClientWidth = 1024
+  Constraints.MinHeight = 768
+  Constraints.MinWidth = 1024
+  KeyPreview = True
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnKeyDown = FormKeyDown
+  OnMouseWheel = FormMouseWheel
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object MapImage: TImage
+    Left = 0
+    Height = 736
+    Top = 32
+    Width = 1024
+    Align = alClient
+    OnResize = MapImageResize
+    StretchOutEnabled = False
+    StretchInEnabled = False
+  end
+  object StationYardTabControl: TTabControl
+    Left = 0
+    Height = 32
+    Top = 0
+    Width = 1024
+    OnChange = StationYardTabControlChange
+    Align = alTop
+    Options = [nboKeyboardTabSwitch]
+    TabOrder = 0
+  end
+end

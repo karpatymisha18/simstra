@@ -1,0 +1,127 @@
+object GaneCheckForm: TGaneCheckForm
+  Left = 2322
+  Height = 776
+  Top = 133
+  Width = 1294
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Проверка вводной'
+  ClientHeight = 776
+  ClientWidth = 1294
+  OnClose = FormClose
+  OnCreate = FormCreate
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object LogGroupBox: TGroupBox
+    Left = 8
+    Height = 760
+    Top = 8
+    Width = 912
+    Caption = 'Ход проверки'
+    ClientHeight = 740
+    ClientWidth = 910
+    TabOrder = 0
+    object ReportListBox: TListBox
+      Left = 8
+      Height = 720
+      Top = 8
+      Width = 896
+      Color = clBlack
+      Font.Color = 8388511
+      Font.Height = 16
+      Font.Name = 'DejaVu Sans Mono'
+      Font.Style = [fsBold]
+      IntegralHeight = True
+      ItemHeight = 0
+      ParentFont = False
+      ScrollWidth = 894
+      TabOrder = 0
+      TopIndex = -1
+    end
+  end
+  object GameCheckButton: TButton
+    Left = 936
+    Height = 32
+    Top = 728
+    Width = 160
+    Caption = 'Проверить'
+    OnClick = GameCheckButtonClick
+    TabOrder = 1
+  end
+  object CloseButton: TButton
+    Left = 1120
+    Height = 32
+    Top = 728
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 2
+  end
+  object ItemListCheckGroup: TCheckGroup
+    Left = 936
+    Height = 624
+    Top = 8
+    Width = 344
+    AutoFill = False
+    Caption = 'Что проверять:'
+    ChildSizing.LeftRightSpacing = 6
+    ChildSizing.TopBottomSpacing = 6
+    ChildSizing.ShrinkHorizontal = crsScaleChilds
+    ChildSizing.ShrinkVertical = crsScaleChilds
+    ChildSizing.Layout = cclLeftToRightThenTopToBottom
+    ChildSizing.ControlsPerLine = 1
+    ClientHeight = 604
+    ClientWidth = 342
+    Items.Strings = (
+      'Панели питания'
+      'Рабочие места'
+      'Смежные работники'
+      'Узлы путевой модели'
+      'Субсекции'
+      'Пути в путевой модели'
+      'Стрелки'
+      'Стрелочные приводы'
+      'Пусковые реле'
+      'Остряки и крестовины с НПК'
+      'Рельсовые цепи'
+      'Секции маршрутов'
+      'Наборные блоки'
+      'Кодовые приёмники'
+      'Светофоры на поле'
+      'Светофоры на карте'
+      'Группы индикации'
+      'Ячейки пульта'
+      'Пломбируемые кнопки'
+      'Графика пульта'
+      'Устройства выдержки времени'
+      'Посты ЭЦ'
+      'Переезды'
+      'Пути станций и перегонов'
+      'Тарифные пункты'
+      'Фронты'
+    )
+    TabOrder = 3
+    Data = {
+      1A0000000202020202020202020202020202020202020202020202020202
+    }
+  end
+  object SelectAllButton: TButton
+    Left = 936
+    Height = 32
+    Top = 672
+    Width = 160
+    Caption = 'Выбрать всё'
+    OnClick = SelectAllButtonClick
+    TabOrder = 4
+  end
+  object DeselectAllButton1: TButton
+    Left = 1120
+    Height = 32
+    Top = 672
+    Width = 160
+    Caption = 'Сбросить всё'
+    OnClick = DeselectAllButton1Click
+    TabOrder = 5
+  end
+end

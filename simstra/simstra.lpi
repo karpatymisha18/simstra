@@ -1,0 +1,690 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CONFIG>
+  <ProjectOptions>
+    <Version Value="12"/>
+    <General>
+      <Flags>
+        <MainUnitHasScaledStatement Value="False"/>
+        <CompatibilityMode Value="True"/>
+      </Flags>
+      <AutoCreateForms Value="False"/>
+      <Title Value="simstra"/>
+      <Scaled Value="True"/>
+      <UseAppBundle Value="False"/>
+      <ResourceType Value="res"/>
+      <XPManifest>
+        <DpiAware Value="True"/>
+      </XPManifest>
+      <Icon Value="0"/>
+    </General>
+    <VersionInfo>
+      <UseVersionInfo Value="True"/>
+      <MajorVersionNr Value="1"/>
+      <BuildNr Value="838"/>
+      <Language Value="0419"/>
+      <StringTable LegalCopyright="Timas S. Adamaitis © 2011..2024." ProductName="Simstra"/>
+    </VersionInfo>
+    <BuildModes Count="1" Active="Default">
+      <Item1 Name="Default" Default="True"/>
+      <SharedMatrixOptions Count="2">
+        <Item1 ID="051278641301" Type="IDEMacro" MacroName="LCLWidgetType" Value="qt"/>
+        <Item2 ID="536730095066" Type="IDEMacro" MacroName="LCLWidgetType" Value="gtk2"/>
+      </SharedMatrixOptions>
+    </BuildModes>
+    <PublishOptions>
+      <Version Value="2"/>
+      <UseFileFilters Value="True"/>
+    </PublishOptions>
+    <RunParams>
+      <FormatVersion Value="2"/>
+    </RunParams>
+    <RequiredPackages Count="5">
+      <Item1>
+        <PackageName Value="RS232PortPackage"/>
+      </Item1>
+      <Item2>
+        <PackageName Value="lhelpcontrolpkg"/>
+      </Item2>
+      <Item3>
+        <PackageName Value="TurboPowerIPro"/>
+      </Item3>
+      <Item4>
+        <PackageName Value="LazControls"/>
+      </Item4>
+      <Item5>
+        <PackageName Value="LCL"/>
+      </Item5>
+    </RequiredPackages>
+    <Units Count="56">
+      <Unit0>
+        <Filename Value="simstra.lpr"/>
+        <IsPartOfProject Value="True"/>
+        <UnitName Value="Simstra"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="34"/>
+        <CursorPos X="72" Y="51"/>
+        <UsageCount Value="234"/>
+      </Unit0>
+      <Unit1>
+        <Filename Value="MainUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="MainForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <TopLine Value="129"/>
+        <CursorPos Y="138"/>
+        <UsageCount Value="234"/>
+        <Loaded Value="True"/>
+        <LoadedDesigner Value="True"/>
+      </Unit1>
+      <Unit2>
+        <Filename Value="AboutUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="AboutForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="200"/>
+      </Unit2>
+      <Unit3>
+        <Filename Value="TimeCalculatorUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="TimeCalculatorForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit3>
+      <Unit4>
+        <Filename Value="ControlBoardUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ControlBoardForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="147"/>
+        <CursorPos X="14" Y="156"/>
+        <UsageCount Value="200"/>
+      </Unit4>
+      <Unit5>
+        <Filename Value="ColoredNoteBookUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="ColoredNoteBookForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="202"/>
+      </Unit5>
+      <Unit6>
+        <Filename Value="MapUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="MapForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="57"/>
+        <CursorPos X="15" Y="70"/>
+        <UsageCount Value="200"/>
+      </Unit6>
+      <Unit7>
+        <Filename Value="soundmanagerunit.pas"/>
+        <UnitName Value="SoundManagerUnit"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="1"/>
+      </Unit7>
+      <Unit8>
+        <Filename Value="GameCheckUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="GaneCheckForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="177"/>
+        <CursorPos X="9" Y="189"/>
+        <UsageCount Value="200"/>
+      </Unit8>
+      <Unit9>
+        <Filename Value="PowerPanelListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="PowerPanelListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="209"/>
+      </Unit9>
+      <Unit10>
+        <Filename Value="NeighbouringTrackUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="NeighbouringTrackForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="112"/>
+        <CursorPos X="3" Y="145"/>
+        <UsageCount Value="200"/>
+      </Unit10>
+      <Unit11>
+        <Filename Value="InterlockingSectionListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InterlockingSectionListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit11>
+      <Unit12>
+        <Filename Value="InterlockingSignalDeviceListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InterlockingSignalDeviceListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit12>
+      <Unit13>
+        <Filename Value="SealsUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Form1"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="200"/>
+      </Unit13>
+      <Unit14>
+        <Filename Value="InterlockingSealsUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InterlockingSealsForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit14>
+      <Unit15>
+        <Filename Value="StationTrackListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="StationTrackListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <UsageCount Value="201"/>
+      </Unit15>
+      <Unit16>
+        <Filename Value="InterlockingSwitchListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InterlockingSwitchListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="100"/>
+        <CursorPos X="15" Y="113"/>
+        <UsageCount Value="202"/>
+      </Unit16>
+      <Unit17>
+        <Filename Value="PlatformItemListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="PlatformItemListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="70"/>
+        <CursorPos X="16" Y="83"/>
+        <UsageCount Value="200"/>
+      </Unit17>
+      <Unit18>
+        <Filename Value="GameUnit.pas"/>
+        <EditorIndex Value="5"/>
+        <TopLine Value="335"/>
+        <CursorPos X="14" Y="346"/>
+        <UsageCount Value="114"/>
+        <Loaded Value="True"/>
+      </Unit18>
+      <Unit19>
+        <Filename Value="ConstantsUnit.pas"/>
+        <EditorIndex Value="4"/>
+        <TopLine Value="236"/>
+        <CursorPos Y="236"/>
+        <UsageCount Value="114"/>
+        <Loaded Value="True"/>
+      </Unit19>
+      <Unit20>
+        <Filename Value="BasicObjectsUnit.pas"/>
+        <EditorIndex Value="1"/>
+        <TopLine Value="2017"/>
+        <CursorPos X="22" Y="2031"/>
+        <UsageCount Value="114"/>
+        <Loaded Value="True"/>
+      </Unit20>
+      <Unit21>
+        <Filename Value="MainModelUnit.pas"/>
+        <EditorIndex Value="6"/>
+        <UsageCount Value="101"/>
+        <Loaded Value="True"/>
+      </Unit21>
+      <Unit22>
+        <Filename Value="TasksUnit.pas"/>
+        <EditorIndex Value="7"/>
+        <UsageCount Value="101"/>
+        <Loaded Value="True"/>
+      </Unit22>
+      <Unit23>
+        <Filename Value="../Units/CellBoard.pas"/>
+        <EditorIndex Value="3"/>
+        <UsageCount Value="114"/>
+        <Loaded Value="True"/>
+      </Unit23>
+      <Unit24>
+        <Filename Value="simstra.xml"/>
+        <IsVisibleTab Value="True"/>
+        <EditorIndex Value="8"/>
+        <TopLine Value="1634"/>
+        <CursorPos Y="1647"/>
+        <UsageCount Value="100"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit24>
+      <Unit25>
+        <Filename Value="Салют.xml"/>
+        <EditorIndex Value="10"/>
+        <CursorPos X="46" Y="2"/>
+        <UsageCount Value="100"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit25>
+      <Unit26>
+        <Filename Value="Нейск-Северный.xml"/>
+        <EditorIndex Value="11"/>
+        <UsageCount Value="100"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit26>
+      <Unit27>
+        <Filename Value="Комсомольская.xml"/>
+        <EditorIndex Value="12"/>
+        <CursorPos X="46" Y="2"/>
+        <UsageCount Value="100"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit27>
+      <Unit28>
+        <Filename Value="Образец вводной.xml"/>
+        <EditorIndex Value="16"/>
+        <CursorPos X="45" Y="2"/>
+        <UsageCount Value="105"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit28>
+      <Unit29>
+        <Filename Value="Златоград-Главный.xml"/>
+        <EditorIndex Value="13"/>
+        <UsageCount Value="100"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit29>
+      <Unit30>
+        <Filename Value="Тимасовская.xml"/>
+        <EditorIndex Value="9"/>
+        <TopLine Value="36770"/>
+        <CursorPos X="42" Y="36780"/>
+        <UsageCount Value="101"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit30>
+      <Unit31>
+        <Filename Value="Минимальная загружаемая вводная.xml"/>
+        <EditorIndex Value="17"/>
+        <CursorPos X="47" Y="2"/>
+        <UsageCount Value="106"/>
+        <Loaded Value="True"/>
+        <DefaultSyntaxHighlighter Value="XML"/>
+      </Unit31>
+      <Unit32>
+        <Filename Value="InterlockingCrossingListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InterlockingCrossingListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="207"/>
+      </Unit32>
+      <Unit33>
+        <Filename Value="InventoryTokenListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="InventoryTokenListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit33>
+      <Unit34>
+        <Filename Value="../Units/Graphics4d.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="60"/>
+        <CursorPos X="73" Y="62"/>
+        <UsageCount Value="5"/>
+      </Unit34>
+      <Unit35>
+        <Filename Value="OversizedIRJListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="OversizedIRJListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit35>
+      <Unit36>
+        <Filename Value="AutoReturnTimingDeviceListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="AutoReturnTimingDeviceListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <CursorPos X="26" Y="6"/>
+        <UsageCount Value="200"/>
+      </Unit36>
+      <Unit37>
+        <Filename Value="VehicleNumbersUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="VehicleNumbersForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="67"/>
+        <CursorPos X="17" Y="98"/>
+        <UsageCount Value="200"/>
+      </Unit37>
+      <Unit38>
+        <Filename Value="ResourceProviderUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <EditorIndex Value="2"/>
+        <UsageCount Value="200"/>
+        <Loaded Value="True"/>
+      </Unit38>
+      <Unit39>
+        <Filename Value="/usr/share/lazarus/2.0.12/components/lazutils/laz2_xmlread.pas"/>
+        <UnitName Value="laz2_XMLRead"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="1507"/>
+        <CursorPos Y="1517"/>
+        <UsageCount Value="6"/>
+      </Unit39>
+      <Unit40>
+        <Filename Value="LockingConditionListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="LockingConditionListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="70"/>
+        <CursorPos X="47" Y="90"/>
+        <UsageCount Value="200"/>
+      </Unit40>
+      <Unit41>
+        <Filename Value="../Units/Logic.pas"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="838"/>
+        <CursorPos X="62" Y="847"/>
+        <UsageCount Value="9"/>
+      </Unit41>
+      <Unit42>
+        <Filename Value="/usr/share/fpcsrc/3.2.0/packages/fcl-base/src/contnrs.pp"/>
+        <UnitName Value="Contnrs"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="111"/>
+        <CursorPos X="14" Y="124"/>
+        <UsageCount Value="9"/>
+      </Unit42>
+      <Unit43>
+        <Filename Value="/usr/share/fpcsrc/3.2.0/rtl/objpas/classes/classesh.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="78"/>
+        <CursorPos X="56" Y="91"/>
+        <UsageCount Value="3"/>
+      </Unit43>
+      <Unit44>
+        <Filename Value="DangerousGroupListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="DangerousGroupListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="49"/>
+        <CursorPos Y="62"/>
+        <UsageCount Value="109"/>
+      </Unit44>
+      <Unit45>
+        <Filename Value="../Units/bgrabitmap/bgragtkbitmap.pas"/>
+        <UnitName Value="BGRAGtkBitmap"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="23"/>
+        <CursorPos X="27" Y="36"/>
+        <UsageCount Value="6"/>
+      </Unit45>
+      <Unit46>
+        <Filename Value="../Units/bgrabitmap/unibitmap.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="461"/>
+        <CursorPos X="14" Y="472"/>
+        <UsageCount Value="5"/>
+      </Unit46>
+      <Unit47>
+        <Filename Value="../Units/bgrabitmap/bgrapixel.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="169"/>
+        <CursorPos X="18" Y="180"/>
+        <UsageCount Value="5"/>
+      </Unit47>
+      <Unit48>
+        <Filename Value="CargoGroup2ListForm.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="Form2"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="CargoGroup2ListUnit"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="2"/>
+        <CursorPos Y="4"/>
+        <UsageCount Value="48"/>
+      </Unit48>
+      <Unit49>
+        <Filename Value="CargoGroup2ListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="CargoGroup2ListForm"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="55"/>
+        <CursorPos Y="66"/>
+        <UsageCount Value="48"/>
+      </Unit49>
+      <Unit50>
+        <Filename Value="/usr/share/lazarus/2.0.12/lcl/include/control.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="2270"/>
+        <CursorPos Y="2283"/>
+        <UsageCount Value="10"/>
+      </Unit50>
+      <Unit51>
+        <Filename Value="/usr/share/fpcsrc/3.2.0/rtl/objpas/sysutils/sysstrh.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="127"/>
+        <CursorPos X="10" Y="140"/>
+        <UsageCount Value="10"/>
+      </Unit51>
+      <Unit52>
+        <Filename Value="/usr/share/fpcsrc/3.2.0/rtl/objpas/sysutils/sysstr.inc"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="1120"/>
+        <CursorPos X="30" Y="1087"/>
+        <UsageCount Value="10"/>
+      </Unit52>
+      <Unit53>
+        <Filename Value="CargoGroup3ListUnit.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="CargoGroup3ListForm"/>
+        <ResourceBaseClass Value="Form"/>
+        <EditorIndex Value="-1"/>
+        <TopLine Value="73"/>
+        <CursorPos X="69" Y="86"/>
+        <UsageCount Value="21"/>
+      </Unit53>
+      <Unit54>
+        <Filename Value="rs232/rs232common.inc"/>
+        <EditorIndex Value="14"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+      </Unit54>
+      <Unit55>
+        <Filename Value="rs232/rs232write.pas"/>
+        <UnitName Value="RS232Write"/>
+        <EditorIndex Value="15"/>
+        <CursorPos X="27" Y="12"/>
+        <UsageCount Value="10"/>
+        <Loaded Value="True"/>
+      </Unit55>
+    </Units>
+    <JumpHistory Count="24" HistoryIndex="23">
+      <Position1>
+        <Filename Value="GameUnit.pas"/>
+        <Caret Line="346" Column="14" TopLine="335"/>
+      </Position1>
+      <Position2>
+        <Filename Value="MainModelUnit.pas"/>
+        <Caret Line="8871" TopLine="8858"/>
+      </Position2>
+      <Position3>
+        <Filename Value="MainModelUnit.pas"/>
+        <Caret Line="40232" Column="43" TopLine="40220"/>
+      </Position3>
+      <Position4>
+        <Filename Value="MainModelUnit.pas"/>
+        <Caret Line="8871" Column="14" TopLine="8858"/>
+      </Position4>
+      <Position5>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="4" Column="63"/>
+      </Position5>
+      <Position6>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="1143" Column="108" TopLine="959"/>
+      </Position6>
+      <Position7>
+        <Filename Value="simstra.xml"/>
+      </Position7>
+      <Position8>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="115" Column="76" TopLine="93"/>
+      </Position8>
+      <Position9>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="124" Column="113" TopLine="102"/>
+      </Position9>
+      <Position10>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="125" Column="95" TopLine="103"/>
+      </Position10>
+      <Position11>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="219" Column="50" TopLine="197"/>
+      </Position11>
+      <Position12>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="237" Column="87" TopLine="215"/>
+      </Position12>
+      <Position13>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="239" Column="69" TopLine="217"/>
+      </Position13>
+      <Position14>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="311" Column="50" TopLine="289"/>
+      </Position14>
+      <Position15>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="329" Column="87" TopLine="307"/>
+      </Position15>
+      <Position16>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="331" Column="69" TopLine="309"/>
+      </Position16>
+      <Position17>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="403" Column="50" TopLine="381"/>
+      </Position17>
+      <Position18>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="421" Column="87" TopLine="399"/>
+      </Position18>
+      <Position19>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="423" Column="69" TopLine="401"/>
+      </Position19>
+      <Position20>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="606" Column="97" TopLine="584"/>
+      </Position20>
+      <Position21>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="607" Column="90" TopLine="585"/>
+      </Position21>
+      <Position22>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="667" Column="107" TopLine="645"/>
+      </Position22>
+      <Position23>
+        <Filename Value="simstra.xml"/>
+        <Caret Line="695" Column="102" TopLine="673"/>
+      </Position23>
+      <Position24>
+        <Filename Value="MainModelUnit.pas"/>
+        <Caret Line="40234" TopLine="40223"/>
+      </Position24>
+    </JumpHistory>
+  </ProjectOptions>
+  <CompilerOptions>
+    <Version Value="11"/>
+    <Target>
+      <Filename Value="simstra"/>
+    </Target>
+    <SearchPaths>
+      <IncludeFiles Value="$(ProjOutDir)"/>
+      <Libraries Value="../Units"/>
+      <OtherUnitFiles Value="../Units;../Units/bgrabitmap;../Units/OALSoundManager"/>
+      <UnitOutputDirectory Value="lib/$(TargetCPU)-$(TargetOS)"/>
+    </SearchPaths>
+    <Parsing>
+      <SyntaxOptions>
+        <AllowLabel Value="False"/>
+      </SyntaxOptions>
+    </Parsing>
+    <Linking>
+      <Debugging>
+        <DebugInfoType Value="dsDwarf3"/>
+      </Debugging>
+      <Options>
+        <Win32>
+          <GraphicApplication Value="True"/>
+        </Win32>
+      </Options>
+    </Linking>
+  </CompilerOptions>
+  <Debugging>
+    <Exceptions Count="3">
+      <Item1>
+        <Name Value="EAbort"/>
+      </Item1>
+      <Item2>
+        <Name Value="ECodetoolError"/>
+      </Item2>
+      <Item3>
+        <Name Value="EFOpenError"/>
+      </Item3>
+    </Exceptions>
+  </Debugging>
+</CONFIG>

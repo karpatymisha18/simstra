@@ -1,0 +1,58 @@
+object InventoryTokenListForm: TInventoryTokenListForm
+  Left = 2435
+  Height = 248
+  Top = 248
+  Width = 1088
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/InventoryTokenListForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Жезлы и ключи-жезлы'
+  ClientHeight = 248
+  ClientWidth = 1088
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poWorkAreaCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object TokenItemListBox: TListBox
+    Left = 16
+    Height = 160
+    Top = 16
+    Width = 1056
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnClick = TokenItemListBoxClick
+    OnDrawItem = TokenItemListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 1054
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 912
+    Height = 32
+    Top = 200
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+  object ReturnToInventoryButton: TButton
+    Left = 16
+    Height = 32
+    Top = 200
+    Width = 160
+    Caption = 'Вложить в аппарат'
+    Enabled = False
+    OnClick = ReturnToInventoryButtonClick
+    TabOrder = 2
+  end
+end

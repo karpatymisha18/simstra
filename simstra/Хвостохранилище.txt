@@ -1,0 +1,2383 @@
+Хвостохранилище
+
+////////////////////////////////////////////////////////////////////////////////
+
+
+700 (ДНЦ) 1400 (ДСП) 1000 (ТЧМ) 2100 (РЕМ) 900 (квитанция)
+(А́а́, Е́е́, И́и́, О́о́, У́у́, Ы́ы́, Э́э́, Ю́ю́, Я́я́)
+
+////////////////////////////////////////////////////////////////////////////////
+
+20201119 Программная генерация спрайтов для Праготрона.
+
+////////////////////////////////////////////////////////////////////////////////
+
+procedure 
+const
+  S0 = ' 0123456789АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯDFGIJLNQRSUVWYZ!''№:%;()*+,-./?<>=«»@ ';
+  FlipWidth = 16;
+  FlipHeight = 26;
+  FramesCount = 5;
+  FlipsCount = 80;
+  DeltaArray: array[1 .. 22, 0 .. 5] of Double = (
+  (-0.02, -0.02, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.02, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.02, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.18, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.18, -0.02, -0.02, -0.02),
+  (-0.02, -0.08, -0.18, -0.02, -0.02, -0.02),
+  (+0.02, +0.02, +0.00, +0.05, +0.25, +0.02),
+  (+0.02, +0.02, +0.002, +0.05, +0.26, +0.02),
+  (+0.02, +0.02, +0.004, +0.05, +0.27, +0.02),
+  (+0.02, +0.02, +0.006, -0.2, +0.28, +0.02),
+  (+0.02, +0.02, +0.008, -0.19, +0.29, +0.02),
+  (+0.02, +0.02, +0.01, -0.18, +0.30, +0.02),
+  (+0.02, +0.02, +0.012, -0.17, +0.31, +0.02),
+  (+0.02, +0.02, +0.014, -0.16, +0.32, +0.02),
+  (+0.02, +0.02, +0.016, -0.15, +0.33, +0.02),
+  (+0.02, +0.02, +0.018, -0.14, -0.08, +0.02),
+  (+0.02, +0.02, +0.02, -0.13, -0.06, +0.02));
+var
+  I, K, X, Y: Integer;
+  B: TBitmap;
+begin
+  B := TBitmap.Create;
+  with B do
+  begin
+    Width := FlipsCount * FlipWidth;
+    Height := (FramesCount + 1) * FlipHeight;
+    with Canvas do
+    begin
+      with Brush do
+      begin
+        Color := RGBToColor(47, 47, 47);
+        Style := bsSolid;
+        FillRect(0, 0, B.Width, B.Height);
+        Brush.Style := bsClear;
+      end;
+      with Font do
+      begin
+        Name := 'Noto Mono';
+        Size := 16;
+        Color := RGBToColor(207, 207, 207);
+      end;
+      for I := 0 to FlipsCount-1 do
+      begin
+        for K := 0 to FramesCount do
+        begin
+          Pen.Color := RGBToColor(24, 24, 24);
+          Line(I * FlipWidth + 1, K * FlipHeight + 1, (I + 1) * FlipWidth - 1, K * FlipHeight + 1);
+          Line(I * FlipWidth + 1, K * FlipHeight + 24, (I + 1) * FlipWidth - 1, K * FlipHeight + 24);
+          TextOut(I * FlipWidth + 2, K * FlipHeight + 1, UTF8Copy(S0, I + IfThen(K = 0, 1, 2), 1));
+          Pixels[5 + I * FlipWidth, 12 + K * FlipHeight] :=
+          ShiftBrightness(Pixels[5 + I * FlipWidth, 12 + K * FlipHeight], -0.06);
+          Pixels[10 + I * FlipWidth, 12 + K * FlipHeight] :=
+          ShiftBrightness(Pixels[10 + I * FlipWidth, 12 + K * FlipHeight], -0.06);
+          Pixels[5 + I * FlipWidth, 13 + K * FlipHeight] :=
+          ShiftBrightness(Pixels[5 + I * FlipWidth, 13 + K * FlipHeight], -0.06);
+          Pixels[10 + I * FlipWidth, 13 + K * FlipHeight] :=
+          ShiftBrightness(Pixels[10 + I * FlipWidth, 13 + K * FlipHeight], -0.06);
+        end;
+      end;
+      for I := 0 to FlipsCount-1 do
+      begin
+        for K := 0 to FramesCount do
+        begin
+          case K of
+          1:
+            begin
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 4, 14, 9), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K - 1) * FlipHeight + 2, 14, 11));
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 13, 14, 11), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K - 1) * FlipHeight + 13, 14, 11));
+            end;
+          2:
+            begin
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 10, 14, 3), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K - 2) * FlipHeight + 2, 14, 11));
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 13, 14, 11), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K - 2) * FlipHeight + 13, 14, 11));
+            end;
+          3:
+            begin
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 13, 14, 3), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K + 2) * FlipHeight + 13, 14, 11));
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 16, 14, 8), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K - 3) * FlipHeight + 16, 14, 8));
+            end;
+          4:
+            begin
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 13, 14, 9), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K + 1) * FlipHeight + 13, 14, 11));
+              CopyRect(Bounds(I * FlipWidth + 1, K * FlipHeight + 22, 14, 2), B.Canvas,
+              Bounds(I * FlipWidth + 1, (K - 4) * FlipHeight + 22, 14, 2));
+            end;
+          end;
+        end;
+        for K := 0 to FramesCount do
+        begin
+          for Y := 1 to 22 do
+          begin
+            for X := 1 to FlipWidth - 2 do
+            begin
+              Pixels[X + I * FlipWidth, 1 + Y + K * FlipHeight] :=
+              ShiftBrightness(Pixels[X + I * FlipWidth, 1 + Y + K * FlipHeight], DeltaArray[Y, K]);
+            end;
+          end;
+        end;
+      end;
+    end;
+    SaveToFile('pragotron.bmp');
+    with TBitmap.Create do
+    begin
+      Width := FlipWidth * FramesCount;
+      Height := FlipHeight * FlipsCount;
+      for I := 0 to FlipsCount - 1 do
+      begin
+        for K := 0 to FramesCount - 1 do
+        begin
+          Canvas.CopyRect(Bounds(K * FlipWidth, I * FlipHeight, FlipWidth, FlipHeight),
+          B.Canvas, Bounds(I * FlipWidth, K * FlipHeight, FlipWidth, FlipHeight));
+        end;
+      end;
+      SaveToFile('0021.bmp');
+    end;
+  end;
+  B.Free;
+end;
+
+////////////////////////////////////////////////////////////////////////////////
+
+20230320 Генерация литерных табличек светофоров
+
+////////////////////////////////////////////////////////////////////////////////
+
+procedure TSignalDeviceConfig.CreateLetters; // Одиночные
+const
+  L = '0123456789АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩЭЮЯ-';
+  Xx = 17;
+  Yy = 23;
+var
+  B: TBitmap;
+  I: Integer;
+  T: TTextStyle;
+begin
+  B := TBitmap.Create;
+  B.SetSize(UTF8Length(L) * Xx, Yy);
+  B.Canvas.Brush.Color := $00000000;
+  B.Canvas.Pen.Color := $00FFFFFF;
+  T := B.Canvas.TextStyle;
+  T.Alignment := taCenter;
+  T.Layout:= tlCenter;
+  with B.Canvas.Font do
+  begin
+    Name := 'Noto Mono';
+    Size := 16;
+    Color := $00FFFFFF;
+  end;
+  for I := 0 to UTF8Length(L) - 1 do
+  begin
+    B.Canvas.Rectangle(I * Xx, 0, (I + 1) * Xx, Yy);
+    B.Canvas.TextRect(Bounds(Xx * I, 0, Xx, Yy), 0, 0, UTF8Copy(L, I + 1, 1), T);
+  end;
+  B.SaveToFile('Letters.bmp');
+  B.Free;
+end;
+
+procedure TSignalDeviceConfig.CreateLetters; // Римские
+const
+  L = 'ⅠⅡⅢⅣⅤⅥⅦⅧⅨⅩⅪⅫ';
+  Xx = 31;
+  Yy = 23;
+var
+  B: TBitmap;
+  I: Integer;
+  T: TTextStyle;
+begin
+  B := TBitmap.Create;
+  B.SetSize(UTF8Length(L) * Xx, Yy);
+  B.Canvas.Brush.Color := $00000000;
+  B.Canvas.Pen.Color := $00FFFFFF;
+  T := B.Canvas.TextStyle;
+  T.Alignment := taCenter;
+  T.Layout:= tlCenter;
+  with B.Canvas.Font do
+  begin
+    Name := 'Noto Mono';
+    Size := 16;
+    Color := $00FFFFFF;
+  end;
+  for I := 0 to UTF8Length(L) - 1 do
+  begin
+    B.Canvas.Rectangle(I * Xx, 0, (I + 1) * Xx, Yy);
+    B.Canvas.TextRect(Bounds(Xx * I, 0, Xx, Yy), 0, 0, UTF8Copy(L, I + 1, 1), T);
+  end;
+  B.SaveToFile('Letters.bmp');
+  B.Free;
+end;
+
+////////////////////////////////////////////////////////////////////////////////
+
+20230212 Генерация текстуры для определения освещённости небосвода на горизонте.
+
+////////////////////////////////////////////////////////////////////////////////
+
+procedure TStaticData.CreateHorizon;
+var
+  B: TSimstraBitmap;
+  X, Y: Integer;
+  CLeft, CRight, CTop, CBottom: TBGRAPixel;
+  L : Integer;
+  I: Double;
+begin
+  B := TSimstraBitmap.Create('00044 Горизонт.bmp');
+  for Y := 1 to Pred(Pred(B.Height)) do
+  begin
+    CLeft := B.GetPixel(0, Y);
+    CRight := B.GetPixel(Pred(B.Width), Y);
+    for X := 1 to Pred(Pred(B.Width)) do
+    begin
+      CLeft.Alpha := 256 - Round(256 / B.Width * X);
+      B.FastBlendPixel(X, Y, CLeft);
+      CRight.Alpha := Round(256 / B.Width * X);
+      B.FastBlendPixel(X, Y, CRight);
+    end;
+  end;
+  L := 150;
+  for Y := Pred(B.Height) downto B.Height - L do
+  begin
+    I := 256 / (1 + Exp(-StraightLineInterpolation(Pred(B.Height), 6, B.Height - L, -6, Y)));
+    //WriteLn(Format('%18.14f', [I]));
+    for X := 0 to Pred(B.Width) do
+    begin
+      CBottom := B.GetPixel(X, Pred(B.Height));
+      CBottom.Alpha := Round(I);
+      B.FastBlendPixel(X, Y, CBottom);
+    end;
+  end;
+  L := 175;
+  for Y := 0 to L do
+  begin
+    I := 256 - 256 / (1 + Exp(-StraightLineInterpolation(0, -6, L, 6, Y)));
+    //WriteLn(Format('%18.14f', [I]));
+    for X := 0 to Pred(B.Width) do
+    begin
+      CTop := B.GetPixel(X, 0);
+      CTop.Alpha := Round(I);
+      B.FastBlendPixel(X, Y, CTop);
+    end;
+  end;
+  B.SaveToFile('00044 Горизонт 001.bmp');
+  B.Free;
+end;
+
+////////////////////////////////////////////////////////////////////////////////
+
+20230928 Столько же времени вперёд, сколько прошло назад.
+
+////////////////////////////////////////////////////////////////////////////////
+
+  Application.MessageBox(PChar(FormatDateTime('yyyy dd mmm hh:mm:ss:zzz',
+  2 * ComposeDateTime(EncodeDate(2023, 9, 28), EncodeTime(17, 30, 0, 0)) -
+  ComposeDateTime(EncodeDate(2023, 9, 2), EncodeTime(3, 35, 0, 0)))), 'Предупреждение', MB_OK or MB_ICONWARNING);
+
+////////////////////////////////////////////////////////////////////////////////
+
+20231228 Старые задачи.
+
+////////////////////////////////////////////////////////////////////////////////
+  
+  {TTask = class(TObjectWithLastMessaage)
+  private
+    fActualDateTime: TDateTime;
+    fStep: Integer;
+    fAttemptCounter: Integer;
+    fAttemptLength: Integer;
+    fRandomID: Integer;
+    fWaitUp: Integer;
+    fWaitDown: Integer;
+    fData: TStringList;
+    procedure DecAttemptCounter;
+    function GetWaitDown: TTask;
+    function GetWaitUp: TTask;
+    function HasAttempts: Boolean;
+    function HasWaitDown: Boolean;
+    function HasWaitUp: Boolean;
+{    procedure IncAttemptCounter; }
+    procedure LinkDown(T: TTask);
+    procedure LinkUp(T: TTask);
+    procedure NewRandom(AID: SmallInt);
+    procedure RepeatStepMSec(T: Integer);
+    function RunTask: Boolean; virtual;
+    procedure StartStep;
+    function Stealthy: Boolean;
+    procedure UnlinkDown;
+    procedure UnlinkUp;
+  protected
+    procedure AddPoint(P: TSmallPoint); overload;
+    procedure AddPoint(P: TDoublePoint); overload;
+    function Attempt: Boolean;
+    procedure BeforeDeleting; virtual;
+    procedure BeforeStarting; virtual;
+    function BooleanData(I: Integer): Boolean;
+    function CanBreak: Boolean; virtual;
+    procedure ClearAttemptCounter;
+    function Counter(I: Integer): TCounter;
+    function Coworker(I: Integer): TWorker;
+    function Crew(I: Integer): TCrew;
+    function Crossing(I: Integer): TCrossing;
+    procedure DecData(I: Integer);
+    procedure DeleteData(Index, Count: Integer);
+    function DoStep: Boolean; virtual; abstract;
+    function DoublePointData(I: Integer): TDoublePoint;
+    procedure DuplicateData(I: Integer);
+    function EC(I: Integer): TEC;
+    function FloatData(I: Integer): Double;
+    function Gate(I: Integer): TGate;
+    procedure GoToNextStep(AMin, AMax: Integer);
+    procedure GoToStep(AStep, AMin, AMax: Integer);
+    procedure GoToStepWithAttempts(AStep, AMin, AMax, ACounter, ALength: Integer);
+    function HasObjectID(I: Integer): Boolean;
+    procedure IncData(I: Integer);
+    procedure LoadFromXml(Node: TDOMNode); override;
+    function LocalArea(I: Integer): TLocalArea;
+    procedure Loop(I, N: Integer);
+    function Motor(I: Integer): TMotor;
+    function Myself: TWorker;
+    function NumberData(I: Integer): Integer;
+    function PowerPanel(I: Integer): TPowerPanel;
+    function RandGActualDateTimeShort(N: Integer): String;
+    procedure RepeatStep(AMin, AMax: Integer);
+    function Relay(I: Integer): TRelay;
+    function SaveToXML(XML: TXMLDocument; Node: TDOMNode): TDOMElement; override;
+    function Seal(I: Integer): TSeal;
+    function Section(I: Integer): TSection;
+    function SectionGroup(I: Integer): TSectionGroup;
+    function ServicePoint(I: Integer): TServicePoint;
+    function SignalDevice(I: Integer): TSignalDevice;
+    function SmallPointData(I: Integer): TSmallPoint;
+    function Switch(I: Integer): TSwitch;
+    function SwitchGear(I: Integer): TSwitchGear;
+    function SwitchMotor(I: Integer): TSwitchMotor;
+    function SwitchStates(I: Integer): TSwitchStates;
+    function TimeTableLine(I: Integer): TTimeTableLine;
+    function TrackNode(I: Integer): TTrackNode;
+    function Yard(I: Integer): TYard;
+    property AttemptCounter: Integer read fAttemptCounter;
+    property AttemptLength: Integer read fAttemptLength;
+    property WaitUp: TTask read GetWaitUp;
+    property WaitDown: TTask read GetWaitDown;
+  public
+    constructor Create(O: TFlaggedObject); override;
+    destructor Destroy; override;
+    class function ActualForWorker(W: TWorker): Boolean; virtual;
+    function AddData(const B: Boolean): TTask; overload;
+    function AddData(const N: Double): TTask; overload;
+    function AddData(const N: Integer): TTask; overload;
+    function AddObjectID(O: TFlaggedObject): TTask;
+{    procedure AddOppositeSwitchState(const S: TSwitchState); }
+{    procedure AddSwitchState(const S: TSwitchState); }
+    procedure FillObjectList(List: TStrings); virtual; abstract;
+    class function LowerCaseFirst(const S: String): String;
+    procedure RotateData(N: Integer);
+    class function UpperCaseFirst(const S: String): String;
+    property ActualDateTime: TDateTime read fActualDateTime;
+    property Step: Integer read fStep;
+    property RandomID: Integer read fRandomID;
+    property Data: TStringList read fData;
+  end;
+
+  TWorkTask = class(TTask)
+  private
+    fWorker: Integer;
+    fResultText: String;
+    procedure AnswerFailed;
+    function GetWorker: TWorker;
+    procedure MakeStealthy(B: Boolean);
+    function RunTask: Boolean; override;
+    procedure SetUp(I: SmallInt; W: TWorker; L: TLastMessage);
+    procedure SetWorker(const Value: TWorker);
+    procedure TestHears;
+  protected
+    procedure AddResultText(const S: String);
+    function AddSimpleSayTask(const S: String; L: TLastMessage): TWorkTask; overload;
+    function AddSimpleSayTask(const S: String; W: TWorker; L: TLastMessage): TWorkTask; overload;
+    function AddTask(I: SmallInt; L: TLastMessage): TWorkTask; overload;
+    class function AddTask(I: SmallInt; W: TWorker; L: TLastMessage): TWorkTask; overload;
+    function AddTaskAndWait(N, I: SmallInt): TWorkTask;
+    procedure AfterResultText; virtual;
+    procedure AnswerNo; virtual;
+    function AnswerPhraseNo: String; virtual;
+    function AnswerPhraseYes: String; virtual;
+    procedure AnswerToDialog(const S: String);
+    procedure AnswerYes; virtual;
+    procedure Call; virtual;
+    procedure CallMe;
+    procedure ClearResultText;
+    procedure CommandOk(const S: String);
+    function FirstPhrase: String; virtual;
+    procedure LoadFromXml(Node: TDOMNode); override;
+    procedure PutQuestion(Q: Integer); overload;
+    procedure PutQuestion(Q: Integer; QuestionPhrase: String); overload;
+    function SayOrAdd: Boolean; virtual;
+    procedure SayOrAddToResultText(B: Boolean; const S: String); overload;
+    procedure SayOrAddToResultText(const S: String); overload;
+    procedure SayResultText;
+    function SayToDialog(const S: String): Boolean;
+    function SayToDialogFmt(const Msg: String; const Args: array of const): Boolean;
+    function SaveToXML(XML: TXMLDocument; Node: TDOMNode): TDOMElement; override;
+    function SwitchTowerByWorker: TSwitchTower;
+    function TaskConsist: TConsist;
+    function TaskCrew: TCrew;
+    property ResultText: String read fResultText;
+  public
+    constructor Create(O: TFlaggedObject); override;
+    procedure SayFirstPhrase;
+    function TaskLabelCaption: String; virtual;
+    property Worker: TWorker read GetWorker write SetWorker;
+  end;
+
+  TPedestrainTask = class(TWorkTask)
+  private
+    function GetWorker: TPedestrain;
+    procedure SetWorker(const Value: TPedestrain);
+  protected
+    function CheckWorkerOnMyWorkPlace(AMin, AMax: Integer; const S: String): Boolean;
+    function CheckWorkerOnWorkPlace(AMin, AMax: Integer; const S: String): Boolean;
+    procedure StayOnWayside(N: Integer);
+    procedure WaitWalking;
+  public
+    property Worker: TPedestrain read GetWorker write SetWorker;
+  end;
+
+  TCrewTask = class(TPedestrainTask)
+  private
+    function GetWorker: TCrewWorker;
+    procedure SetWorker(const Value: TCrewWorker);
+  protected
+  public
+    function TaskConsist: TConsist;
+    function TaskCrew: TCrew;
+    property Worker: TCrewWorker read GetWorker write SetWorker;
+  end;
+
+  TSimpleSayTask = class(TWorkTask)
+  protected
+    function CanBreak: Boolean; override;
+    function DoStep: Boolean; override;
+    function FirstPhrase: String; override;
+  end;
+
+  TTaskList = class(TObjectList)
+  private
+    function AddSimpleSayTask(const S: String; W: TWorker; L: TLastMessage): TWorkTask;
+    function GetItem(Index: Integer): TTask;
+    procedure SetItem(Index: Integer; const Value: TTask);
+  public
+    constructor Create;
+    destructor Destroy; override;
+    function AddTask(I: SmallInt; W: TWorker; L: TLastMessage): TWorkTask; overload;
+    procedure AddTask(T: TWorkTask); overload;
+    class function CreateTask(I: SmallInt; W: TWorker; L: TLastMessage): TWorkTask;
+    function Extract(Task: TTask): TTask;
+    function FindRandomID(R: Word): TTask;
+    function First: Ttask;
+    function Last: TTask;
+    procedure Run;
+    property Items[Index: Integer]: TTask read GetItem write SetItem; default;
+  end;}
+
+{
+
+{ TTask }
+
+class function TTask.ActualForWorker(W: TWorker): Boolean;
+begin
+  Result := True;
+end;
+
+function TTask.AddData(const B: Boolean): TTask;
+begin
+  Data.Add(BoolToStr(B));
+  Result := Self;
+end;
+
+function TTask.AddData(const N: Integer): TTask;
+begin
+  Data.Add(IntToStr(N));
+  Result := Self;
+end;
+
+function TTask.AddData(const N: Double): TTask;
+begin
+  Data.Add(FloatToStr(N));
+  Result := Self;
+end;
+
+function TTask.AddObjectID(O: TFlaggedObject): TTask;
+begin
+  AddData(O.ID);
+  Result := Self;
+end;
+
+{procedure TTask.AddOppositeSwitchState(const S: TSwitchState);
+begin
+  with S do
+  begin
+    AddObjectID(Switch).AddData(Ord(OppositeNeededState));
+  end;
+end; }
+
+procedure TTask.AddPoint(P: TSmallPoint);
+begin
+  with P do
+  begin
+    AddData(X);
+    AddData(Y);
+  end;
+end;
+
+procedure TTask.AddPoint(P: TDoublePoint);
+begin
+  with P do
+  begin
+    AddData(X);
+    AddData(Y);
+  end;
+end;
+
+{procedure TTask.AddSwitchState(const S: TSwitchState);
+begin
+  with S do
+  begin
+    AddObjectID(Switch).AddData(Ord(NeededState));
+  end;
+end; }
+
+function TTask.Attempt: Boolean;
+begin
+  Result := HasAttempts;
+  DecAttemptCounter;
+  RepeatStep(AttemptLength, AttemptLength);
+end;
+
+procedure TTask.BeforeDeleting;
+begin
+  if HasWaitDown then
+  begin
+    if HasWaitUp then
+    begin
+      WaitDown.LinkUp(WaitUp);
+    end else
+    begin
+      WaitDown.UnlinkUp;
+    end;
+  end else
+  begin
+    if HasWaitUp then
+    begin
+      WaitUp.SetState(taWaitDownDeleted);
+      UnlinkUp;
+    end;
+  end;
+end;
+
+procedure TTask.BeforeStarting;
+begin
+end;
+
+function TTask.BooleanData(I: Integer): Boolean;
+begin
+  Result := StrToBool(Data[I]);
+end;
+
+function TTask.CanBreak: Boolean;
+begin
+  Result := False;
+end;
+
+procedure TTask.ClearAttemptCounter;
+begin
+  fAttemptCounter := 0;
+end;
+
+function TTask.Counter(I: Integer): TCounter;
+begin
+  Result := MainModel.CounterList[NumberData(I)];
+end;
+
+function TTask.Coworker(I: Integer): TWorker;
+begin
+  Result := MainModel.WorkerList[NumberData(I)];
+end;
+
+constructor TTask.Create(O: TFlaggedObject);
+begin
+  inherited Create(O);
+  fData := TStringList.Create;
+  fAttemptCounter := -1;
+  fWaitUp := -1;
+  fWaitDown := -1;
+end;
+
+function TTask.Crew(I: Integer): TCrew;
+begin
+  Result := MainModel.CrewList[NumberData(I)];
+end;
+
+function TTask.Crossing(I: Integer): TCrossing;
+begin
+  Result := MainModel.CrossingList[NumberData(I)];
+end;
+
+procedure TTask.DecAttemptCounter;
+begin
+  Dec(fAttemptCounter);
+end;
+
+procedure TTask.DecData(I: Integer);
+begin
+  Data[I] := IntToStr(NumberData(I)-1);
+end;
+
+procedure TTask.DeleteData(Index, Count: Integer);
+var
+  I: Integer;
+begin
+  for I := Index + Pred(Count) downto Index do
+  begin
+    Data.Delete(I);
+  end;
+end;
+
+destructor TTask.Destroy;
+begin
+  FreeAndNil(fData);
+  inherited Destroy;
+end;
+
+function TTask.DoublePointData(I: Integer): TDoublePoint;
+begin
+  with Result do
+  begin
+    X := FloatData(I);
+    Y := FloatData(I + 1);
+  end;
+end;
+
+procedure TTask.DuplicateData(I: Integer);
+begin
+  Data.Add(Data[I]);
+end;
+
+function TTask.EC(I: Integer): TEC;
+begin
+  Result := MainModel.ECList[NumberData(I)];
+end;
+
+function TTask.FloatData(I: Integer): Double;
+begin
+  Result := StrToFloat(Data[I]);
+end;
+
+function TTask.Gate(I: Integer): TGate;
+begin
+  Result := MainModel.GateList[NumberData(I)];
+end;
+
+function TTask.GetWaitDown: TTask;
+begin
+  Result := TaskList.FindRandomID(fWaitDown);
+end;
+
+function TTask.GetWaitUp: TTask;
+begin
+  Result := TaskList.FindRandomID(fWaitUp);
+end;
+
+procedure TTask.GoToNextStep(AMin, AMax: Integer);
+begin
+  GoToStep(Step + 1, AMin, AMax);
+end;
+
+procedure TTask.GoToStep(AStep, AMin, AMax: Integer);
+begin
+  fStep := AStep;
+  RepeatStep(AMin, AMax);
+  fAttemptCounter := -1;
+end;
+
+procedure TTask.GoToStepWithAttempts(AStep, AMin, AMax, ACounter, ALength: Integer);
+begin
+  fStep := AStep;
+  RepeatStep(AMin, AMax);
+  fAttemptCounter := ACounter;
+  fAttemptLength := ALength;
+end;
+
+function TTask.HasAttempts: Boolean;
+begin
+  Result := (AttemptCounter > -1);
+end;
+
+function TTask.HasObjectID(I: Integer): Boolean;
+begin
+  Result := (NumberData(I) > -1);
+end;
+
+function TTask.HasWaitDown: Boolean;
+begin
+  Result := (fWaitDown > -1);
+end;
+
+function TTask.HasWaitUp: Boolean;
+begin
+  Result := (fWaitUp > -1);
+end;
+
+{procedure TTask.IncAttemptCounter;
+begin
+  Dec(fAttemptCounter);
+end; }
+
+procedure TTask.IncData(I: Integer);
+begin
+  Data[I] := IntToStr(NumberData(I) + 1);
+end;
+
+procedure TTask.LinkDown(T: TTask);
+begin
+  fWaitDown := T.RandomID;
+end;
+
+procedure TTask.LinkUp(T: TTask);
+begin
+  if HasWaitUp then
+  begin
+    T.LinkUp(WaitUp);
+  end;
+  fWaitUp := T.RandomID;
+  WaitUp.LinkDown(Self);
+end;
+
+procedure TTask.LoadFromXml(Node: TDOMNode);
+begin
+  inherited LoadFromXml(Node);
+  fActualDateTime := ReadAttributeFloat(Node, 'ActualDateTime');
+  fStep := ReadAttributeInteger(Node, 'Step');
+  fAttemptCounter := ReadAttributeInteger(Node, 'AttemptCounter', -1);
+  fAttemptLength := ReadAttributeInteger(Node, 'AttemptLength', -1);
+  fRandomID := ReadAttributeInteger(Node, 'RandomID');
+  fWaitUp := ReadAttributeInteger(Node, 'WaitUp', -1);
+  fWaitDown := ReadAttributeInteger(Node, 'WaitDown', -1);
+  Data.Text := ReadAttributeString(Node, 'Data');
+  if GetStateOr(taDialogExist) then
+  begin
+    UpdateState(taDialogExist, taNoText);
+    RepeatStep(1, 1);
+  end;
+end;
+
+function TTask.LocalArea(I: Integer): TLocalArea;
+begin
+  Result := MainModel.LocalAreaList[NumberData(I)];
+end;
+
+procedure TTask.Loop(I, N: Integer);
+begin
+  DecData(I);
+  if NumberData(I) = -1 then
+  begin
+    GoToNextStep(1, 1);
+  end else
+  begin
+    GoToStep(N, 1, 1);
+  end;
+end;
+
+class function TTask.LowerCaseFirst(const S: String): String;
+begin
+  Result := S;
+  //Result[1] := AnsiLowerCase(Result[1])[1];
+end;
+
+function TTask.Motor(I: Integer): TMotor;
+begin
+  Result := MainModel.MotorList[NumberData(I)];
+end;
+
+function TTask.Myself: TWorker;
+begin
+  Result := MainStructure.Myself;
+end;
+
+procedure TTask.NewRandom(AID: SmallInt);
+begin
+  ID := AID;
+  repeat
+    fRandomID := Random(65535);
+  until not Assigned(TaskList.FindRandomID(RandomID));
+end;
+
+function TTask.NumberData(I: Integer): Integer;
+begin
+  Result := StrToInt(Data[I]);
+end;
+
+function TTask.PowerPanel(I: Integer): TPowerPanel;
+begin
+  Result := MainModel.PowerPanelList[NumberData(I)];
+end;
+
+function TTask.RandGActualDateTimeShort(N: Integer): String;
+begin
+  Result := Environment.TimeStringShort(ActualDateTime + RandG(0, N) / SecsPerDay);
+end;
+
+function TTask.Relay(I: Integer): TRelay;
+begin
+  Result := MainModel.RelayList[NumberData(I)];
+end;
+
+procedure TTask.RepeatStep(AMin, AMax: Integer);
+begin
+  fActualDateTime := Environment.RandomTimeIntervalInSeconds(AMin, AMax);
+end;
+
+procedure TTask.RepeatStepMSec(T: Integer);
+begin
+  fActualDateTime := Environment.TimeIntervalInMilliSeconds(T);
+end;
+
+procedure TTask.RotateData(N: Integer);
+var
+  I: Integer;
+begin
+  if Data.Count > N then
+  begin
+    for I := 1 to N do
+    begin
+      Data.Add(Data[0]);
+      DeleteData(0, 1);
+    end;
+  end;
+end;
+
+function TTask.RunTask: Boolean;
+begin
+  Result := False;
+  if (not HasWaitUp) and Environment.Came(ActualDateTime) then
+  begin
+    Result := DoStep;
+  end;
+end;
+
+function TTask.SaveToXML(XML: TXMLDocument; Node: TDOMNode): TDOMElement;
+begin
+  Result := inherited SaveToXML(XML, Node);;
+  WriteAttributeFloat(Result, 'ActualDateTime', fActualDateTime);
+  WriteAttributeInteger(Result, 'Step', fStep);
+  WriteAttributeInteger(Result, 'AttemptCounter', fAttemptCounter);
+  WriteAttributeInteger(Result, 'AttemptLength', fAttemptLength);
+  WriteAttributeInteger(Result, 'RandomID', fRandomID);
+  WriteAttributeInteger(Result, 'WaitUp', fWaitUp);
+  WriteAttributeInteger(Result, 'WaitDown', fWaitDown);
+  WriteAttributeString(Result, 'Data', Data.Text);
+end;
+
+function TTask.Seal(I: Integer): TSeal;
+begin
+  Result := MainModel.SealList[NumberData(I)];
+end;
+
+function TTask.Section(I: Integer): TSection;
+begin
+  Result := MainModel.SectionList[NumberData(I)];
+end;
+
+function TTask.SectionGroup(I: Integer): TSectionGroup;
+begin
+  Result := MainModel.SectionGroupList[NumberData(I)];
+end;
+
+function TTask.ServicePoint(I: Integer): TServicePoint;
+begin
+  Result := MainModel.ServicePointList[NumberData(I)];
+end;
+
+function TTask.SignalDevice(I: Integer): TSignalDevice;
+begin
+  Result := MainModel.SignalDeviceList[NumberData(I)];
+end;
+
+function TTask.SmallPointData(I: Integer): TSmallPoint;
+begin
+  with Result do
+  begin
+    X := NumberData(I);
+    Y := NumberData(I + 1);
+  end;
+end;
+
+procedure TTask.StartStep;
+begin
+  with DialogIdentifiers[ID] do
+  begin
+    if TimeMax > 0 then
+    begin
+      RepeatStep(TimeMin, TimeMax);
+    end;
+  end;
+end;
+
+function TTask.Stealthy: Boolean;
+begin
+  Result := Step > DialogIdentifiers[ID].StealthByStep;
+end;
+
+function TTask.Switch(I: Integer): TSwitch;
+begin
+  Result := MainModel.SwitchList[NumberData(I)];
+end;
+
+function TTask.SwitchGear(I: Integer): TSwitchGear;
+begin
+  Result := MainModel.SwitchGearList[NumberData(I)];
+end;
+
+function TTask.SwitchMotor(I: Integer): TSwitchMotor;
+begin
+  Result := Motor(I) as TSwitchMotor;
+end;
+
+function TTask.SwitchStates(I: Integer): TSwitchStates;
+begin
+  Result := TSwitchStates(NumberData(I + 1));
+end;
+
+function TTask.TimeTableLine(I: Integer): TTimeTableLine;
+begin
+  Result := MainModel.TimeTableLineList[NumberData(I)];
+end;
+
+function TTask.TrackNode(I: Integer): TTrackNode;
+begin
+  Result := MainModel.TrackNodeList[NumberData(I)];
+end;
+
+procedure TTask.UnlinkDown;
+begin
+  fWaitDown := -1;
+end;
+
+procedure TTask.UnlinkUp;
+begin
+  WaitUp.UnlinkDown;
+  fWaitUp := -1;
+end;
+
+class function TTask.UpperCaseFirst(const S: String): String;
+begin
+  Result := S;
+  //Result[1] := AnsiUpperCase(Result[1])[1];
+end;
+
+function TTask.Yard(I: Integer): TYard;
+begin
+  Result := MainModel.YardList[NumberData(I)];
+end;
+
+{ TWorkTask }
+
+procedure TWorkTask.AddResultText(const S: String);
+begin
+  if ResultText = '' then
+  begin
+    fResultText := S;
+  end else
+  begin
+    fResultText := Format('%s %s', [ResultText, S]);
+  end;
+end;
+
+function TWorkTask.AddSimpleSayTask(const S: String; L: TLastMessage): TWorkTask;
+begin
+  Result := TaskList.AddSimpleSayTask(S, Worker, L);
+end;
+
+function TWorkTask.AddSimpleSayTask(const S: String; W: TWorker; L: TLastMessage): TWorkTask;
+begin
+  Result := TaskList.AddSimpleSayTask(S, W, L);
+end;
+
+function TWorkTask.AddTask(I: SmallInt; L: TLastMessage): TWorkTask;
+begin
+  Result := AddTask(I, Worker, L);
+end;
+
+class function TWorkTask.AddTask(I: SmallInt; W: TWorker; L: TLastMessage): TWorkTask;
+begin
+  Result := TaskList.AddTask(I, W, L);
+end;
+
+function TWorkTask.AddTaskAndWait(N, I: SmallInt): TWorkTask;
+begin
+  Result := AddTask(I, LastMessage);
+  LinkUp(Result);
+  if N > -1 then
+  begin
+    GoToStep(N, 1, 1);
+  end;
+end;
+
+procedure TWorkTask.AfterResultText;
+begin
+  ClearResultText;
+end;
+
+procedure TWorkTask.AnswerFailed;
+begin
+  ClearState(taAnswered);
+  RepeatStep(40, 60);
+  AnswerToDialog(Format('%s, я занят. Дождитесь ответа.', [Worker.FirstLastName]));
+end;
+
+procedure TWorkTask.AnswerNo;
+begin
+  ClearState(taAnswered or taNo);
+  AnswerToDialog(AnswerPhraseNo);
+end;
+
+function TWorkTask.AnswerPhraseNo: String;
+begin
+  Result := Format('%s, нет.', [Worker.FirstLastName]);
+end;
+
+function TWorkTask.AnswerPhraseYes: String;
+begin
+  Result := Format('%s, да.', [Worker.FirstLastName]);
+end;
+
+procedure TWorkTask.AnswerToDialog(const S: String);
+begin
+  if not Worker.IsMyself then
+  begin
+    TestHears;
+  end;
+  Game.Communicator.SayToDialog(Myself, S, LastMessage);
+end;
+
+procedure TWorkTask.AnswerYes;
+begin
+  ClearState(taAnswered or taYes);
+  AnswerToDialog(AnswerPhraseYes);
+end;
+
+procedure TWorkTask.Call;
+begin
+  SetState(taDialogExist);
+end;
+
+procedure TWorkTask.CallMe;
+begin
+  Call;
+end;
+
+procedure TWorkTask.ClearResultText;
+begin
+  fResultText := '';
+end;
+
+procedure TWorkTask.CommandOk(const S: String);
+begin
+  SayToDialogFmt('Понятно, %s', [S]);
+end;
+
+constructor TWorkTask.Create(O: TFlaggedObject);
+begin
+  inherited Create(O);
+  fWorker := -1;
+end;
+
+function TWorkTask.FirstPhrase: String;
+begin
+  Result := Format(DialogIdentifiers[ID].TaskDialogText, [Worker.PostAndNameShort]);
+end;
+
+function TWorkTask.GetWorker: TWorker;
+begin
+  Result := MainModel.WorkerList[fWorker];
+end;
+
+procedure TWorkTask.LoadFromXml(Node: TDOMNode);
+begin
+  inherited LoadFromXml(Node);
+  fWorker := ReadAttributeInteger(Node, 'Worker');
+  fResultText := ReadAttributeString(Node, 'ResultText');
+end;
+
+procedure TWorkTask.MakeStealthy(B: Boolean);
+begin
+  if Stealthy then
+  begin
+    if not GetStateOr(taStealthy) then
+    begin
+      SetState(taStealthy);
+      Worker.StopTask;
+    end;
+  end else
+  begin
+    if B then
+    begin
+      Worker.StopTask;
+    end;
+  end;
+end;
+
+procedure TWorkTask.PutQuestion(Q: Integer);
+begin
+  PutQuestion(Q, QuestionIdentifiers[Q].QuestionDialogText);
+end;
+
+procedure TWorkTask.PutQuestion(Q: Integer; QuestionPhrase: String);
+{var
+  Dialog: TSimpleQuestionDialogForm;
+  S: String;}
+begin
+{  Dialog := QuestionIdentifiers[Q].QuestionDialog.Create(MainForm);
+  S := Format('%s, %s?', [Myself.PostAndNameShort, QuestionPhrase]);
+  with Dialog do
+  begin
+    Tag := RandomID;
+    SetQuestionStaticText(S);
+    Show;
+  end;
+  if GetStateOr(taNoText) then
+  begin
+    ClearState(taNoText);
+  end else
+  begin
+    SayToDialog(S);
+  end;}
+end;
+
+function TWorkTask.RunTask: Boolean;
+begin
+  if GetStateOr(taNotHears) then
+  begin
+    Result := True;
+    MakeStealthy(Result);
+  end else
+  begin
+    Result := False;
+    if GetStateOr(taAnswered) then
+    begin
+      if GetStateOr(taYes) then
+      begin
+        AnswerYes;
+      end else
+      begin
+        if GetStateOr(taNo) then
+        begin
+          AnswerNo;
+        end else
+        begin
+          AnswerFailed;
+        end;
+      end;
+    end else
+    begin
+      if not GetStateOr(taDialogExist) then
+      begin
+        Result := inherited RunTask;
+        MakeStealthy(Result);
+        if Result and (ResultText <> '') then
+        begin
+          AfterResultText;
+        end;
+      end;
+    end;
+  end;
+end;
+
+function TWorkTask.SaveToXML(XML: TXMLDocument; Node: TDOMNode): TDOMElement;
+begin
+  Result := inherited SaveToXML(XML, Node);;
+  WriteAttributeInteger(Result, 'Worker', fWorker);
+  WriteAttributeString(Result, 'ResultText', fResultText);
+end;
+
+procedure TWorkTask.SayFirstPhrase;
+begin
+  Game.Communicator.SayToDialog(Myself, FirstPhrase, LastMessage);
+  if not Worker.Hears(LastMessage) then
+  begin
+    SetState(taNotHears);
+  end;
+end;
+
+function TWorkTask.SayOrAdd: Boolean;
+begin
+  Result := False;
+end;
+
+procedure TWorkTask.SayOrAddToResultText(B: Boolean; const S: String);
+begin
+  AddResultText(S);
+  if B then
+  begin
+    SayResultText;
+  end;
+end;
+
+procedure TWorkTask.SayOrAddToResultText(const S: String);
+begin
+  SayOrAddToResultText(SayOrAdd, S);
+end;
+
+procedure TWorkTask.SayResultText;
+begin
+  if SayToDialog(ResultText) then
+  begin
+    ClearResultText;
+  end;
+end;
+
+function TWorkTask.SayToDialog(const S: String): Boolean;
+begin
+  if not Worker.IsMyself then
+  begin
+    TestHears;
+  end;
+  Result := (LastMessage > lmNone);
+  if Result then
+  begin
+    Game.Communicator.SayToDialog(Worker, S, LastMessage);
+  end;
+end;
+
+function TWorkTask.SayToDialogFmt(const Msg: String; const Args: array of const): Boolean;
+begin
+  Result := SayToDialog(Format(Msg, Args));
+end;
+
+procedure TWorkTask.SetUp(I: SmallInt; W: TWorker; L: TLastMessage);
+begin
+  NewRandom(I);
+  Worker := W;
+  LastMessage := L;
+  if Stealthy then
+  begin
+    SetState(taStealthy);
+  end else
+  begin
+    Worker.StartTask;
+  end;
+end;
+
+procedure TWorkTask.SetWorker(const Value: TWorker);
+begin
+  fWorker := Value.ID;
+end;
+
+function TWorkTask.SwitchTowerByWorker: TSwitchTower;
+begin
+  Result := MainModel.SwitchTowerList[MainModel.SwitchTowerList.IndexOfByWorker(Worker)];
+end;
+
+function TWorkTask.TaskConsist: TConsist;
+begin
+  Result := TaskCrew.Consist;
+end;
+
+function TWorkTask.TaskCrew: TCrew;
+begin
+{  Result := Worker.Crew; }
+end;
+
+function TWorkTask.TaskLabelCaption: String;
+begin
+  Result := Format(DialogIdentifiers[ID].TaskDialogText, [Worker.PostAndNameShort]);
+end;
+
+procedure TWorkTask.TestHears;
+begin
+  if not Worker.Hears(LastMessage) then
+  begin
+    LastMessage := Worker.LastMessage;
+  end;
+end;
+
+{ TPedestrainTask }
+
+function TPedestrainTask.CheckWorkerOnMyWorkPlace(AMin, AMax: Integer; const S: String): Boolean;
+begin
+  Result := False;
+  if Worker.OnMyWorkPlace then
+  begin
+    CommandOk(S);
+    GotoNextStep(AMin, AMax);
+  end
+  else
+  begin
+    {if MainModel.WorkerPostList.AutoGoToPost then
+    begin
+      CommandOk(S);
+      Worker.GoToMyWorkPlace;
+      GotoNextStep(AMin, AMax);
+    end else
+    begin
+      SayToDialog('Не могу сейчас выполнить Ваше задание, так как нахожусь вне помещения дежурного по станции.');
+      Result := True;
+    end;}
+  end;
+end;
+
+function TPedestrainTask.CheckWorkerOnWorkPlace(AMin, AMax: Integer; const S: String): Boolean;
+begin
+  Result := False;
+  if Worker.OnWorkPlace then
+  begin
+    CommandOk(S);
+    GotoNextStep(AMin, AMax);
+  end else
+  begin
+    {if MainModel.WorkerPostList.AutoGoToBase then
+    begin
+      CommandOk(S);
+      Worker.GoToWorkPlace;
+      GotoNextStep(AMin, AMax);
+    end else
+    begin
+      SayToDialog('Не могу сейчас выполнить Ваше задание, так как нахожусь вне рабочего месте.');
+      Result := True;
+    end;}
+  end;
+end;
+
+function TPedestrainTask.GetWorker: TPedestrain;
+begin
+  Result := inherited Worker as TPedestrain;
+end;
+
+procedure TPedestrainTask.SetWorker(const Value: TPedestrain);
+begin
+  inherited Worker := Value;
+end;
+
+procedure TPedestrainTask.StayOnWayside(N: Integer);
+begin
+  if BooleanData(N) then
+  begin
+    SayToDialog('Остаюсь на поле. Жду дальнейших указаний.');
+    AddTask(55, LastMessage);
+  end else
+  begin
+    Worker.GoToWorkPlace;
+  end;
+end;
+
+procedure TPedestrainTask.WaitWalking;
+begin
+  If not Worker.Walking
+  then
+  begin
+    GotoNextStep(1, 2);
+  end;
+end;
+
+{ TCrewTask }
+
+function TCrewTask.GetWorker: TCrewWorker;
+begin
+  Result := inherited Worker as TCrewWorker;
+end;
+
+procedure TCrewTask.SetWorker(const Value: TCrewWorker);
+begin
+  inherited Worker := Value;
+end;
+
+function TCrewTask.TaskConsist: TConsist;
+begin
+  Result := TaskCrew.Consist;
+end;
+
+function TCrewTask.TaskCrew: TCrew;
+begin
+  Result := Worker.Crew;
+end;
+
+{ TSimpleSayTask }
+
+function TSimpleSayTask.CanBreak: Boolean;
+begin
+  Result := (Data.Count = 0);
+end;
+
+function TSimpleSayTask.DoStep: Boolean;
+begin
+  SayToDialog(Data[0]);
+  Result := True;
+end;
+
+function TSimpleSayTask.FirstPhrase: String;
+begin
+  {if Worker.WorkerPost.ID in [0, 2, 5 .. 7, 11 .. 13, 20, 23, 25] then
+  begin
+    Result := Format('%s, ответьте дежурному по станции%s %s.', [Worker.PostAndNameShort, Myself.PostText, Myself.NameShortInDativeCase]);
+  end else
+  begin
+    Result := inherited FirstPhrase;
+  end;}
+end;
+
+{ TTaskList }
+
+function TTaskList.AddSimpleSayTask(const S: String; W: TWorker; L: TLastMessage): TWorkTask;
+begin
+  Result := AddTask(1, W, L);
+  Result.Data.Add(S);
+end;
+
+function TTaskList.AddTask(I: SmallInt; W: TWorker; L: TLastMessage): TWorkTask;
+begin
+  Result := CreateTask(I, W, L);
+  Result.BeforeStarting;
+  Add(Result);
+  Result.StartStep;
+end;
+
+procedure TTaskList.AddTask(T: TWorkTask);
+begin
+  T.BeforeStarting;
+  Add(T);
+  T.StartStep;
+end;
+
+constructor TTaskList.Create;
+begin
+  inherited Create;
+  TaskList := Self;
+end;
+
+class function TTaskList.CreateTask(I: SmallInt; W: TWorker; L: TLastMessage): TWorkTask;
+begin
+  if InRange(I, 0, MaxDialogs) then
+  begin
+    Result := DialogIdentifiers[I].TaskClass.Create(nil) as TWorkTask;
+    Result.SetUp(I, W, L);
+  end else
+  begin
+    //raise EInvalidTaskIndex.CreateFmt(EInvalidTaskIndexText, [I]);
+  end;
+end;
+
+destructor TTaskList.Destroy;
+begin
+  TaskList := nil;
+  inherited Destroy;
+end;
+
+function TTaskList.Extract(Task: TTask): TTask;
+begin
+  Result := TTask(inherited Extract(Task));
+end;
+
+function TTaskList.FindRandomID(R: Word): TTask;
+var
+  I: Integer;
+begin
+  Result := nil;
+  for I := 0 to Pred(Count) do
+  begin
+    if Items[I].RandomID = R then
+    begin
+      Result := Items[I];
+      Break;
+    end;
+  end;
+end;
+
+function TTaskList.First: Ttask;
+begin
+  Result := TTask(inherited First);
+end;
+
+function TTaskList.GetItem(Index: Integer): TTask;
+begin
+  Result := TTask(inherited Items[Index]);
+end;
+
+function TTaskList.Last: TTask;
+begin
+  Result := TTask(inherited Last);
+end;
+
+procedure TTaskList.Run;
+var
+  I: Integer = 0;
+  T: TTask;
+begin
+  while I < Count do
+  begin
+    T := Items[I];
+    if (T.GetStateOr(taWaitDownDeleted) and not T.HasWaitDown) or T.CanBreak or T.RunTask then
+    begin
+      T.BeforeDeleting;
+      Delete(I);
+    end else
+    begin
+      Inc(I);
+    end;
+  end;
+end;
+
+procedure TTaskList.SetItem(Index: Integer; const Value: TTask);
+begin
+  inherited Items[Index] := Value;
+end;
+
+}
+
+////////////////////////////////////////////////////////////////////////////////
+
+20240123 Текст в углу пульта станции Тимасовская для объекта.
+
+////////////////////////////////////////////////////////////////////////////////
+  
+      <!-- Симулятор -->
+      <PultCell Flags="$0000" X="1" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="1"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="2" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="8"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="3" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="12"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="4" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="3"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="5" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="11"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="6" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="15"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="7" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="2"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="8" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="14"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="9" Y="1">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="0"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <!-- Станционной -->
+      <PultCell Flags="$0000" X="1" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="1"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="2" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="2"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="3" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="0"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="4" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="13"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="5" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="6"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="6" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="8"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="7" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="14"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="8" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="13"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="9" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="13"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="10" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="14"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="11" Y="2">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="9"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <!-- Работы -->
+      <PultCell Flags="$0000" X="1" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="0"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="2" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="0"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="3" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="1"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="4" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="14"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="5" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="2"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="6" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="11"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <!-- Симстра -->
+      <PultCell Flags="$0000" X="8" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="54" Phase="12"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="9" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="1"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="10" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="8"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="11" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="12"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="12" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="1"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="13" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="2"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="14" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="56" Phase="0"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="15" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="55" Phase="0"/>
+        </SubBlockLayerList>
+      </PultCell>
+      <PultCell Flags="$0000" X="16" Y="3">
+        <SubBlockLayerList>
+          <SubBlockLayer01 ID="0"/>
+          <SubBlockLayer01 ID="1"/>
+          <SubBlockLayer2 ID="2"/>
+          <SubBlockLayer3 ID="3"/>
+          <SubBlockLayer ID="4" X="0" Y="0" SubBlock="54" Phase="13"/>
+        </SubBlockLayerList>
+      </PultCell>
+  
+////////////////////////////////////////////////////////////////////////////////
+
+20240219 Двойное управление стрелками
+
+////////////////////////////////////////////////////////////////////////////////
+
+{ TLocalArea }
+
+procedure TLocalArea.Activate;
+begin
+  if IsReady and ((not HasPreviousLocalArea) or PreviousLocalArea.Activated) then
+  begin
+    Lock;
+    LocalAreaState := laOpened;
+    OpenSignals;
+    if HasSwitchTower then
+    begin
+      SwitchTower.LocalArea := Self;
+      //Game.Communicator.Talks.InvalidateWorkerLists(Worker);
+    end;
+  end;
+end;
+
+function TLocalArea.Activated: Boolean;
+begin
+  Result := (LocalAreaState = laOpened);
+end;
+
+procedure TLocalArea.ACVoltageOff;
+begin
+  if GetStateOr(laButton1Pressed or laButton2Pressed) then
+  begin
+    CloseSignals;
+    ClearState(laPrepared);
+    UnLock;
+  end;
+end;
+
+function TLocalArea.BlockSignals: Boolean;
+var
+  I: Integer;
+begin
+  Result := (not GetStateOr(laPrepared)) and IsReadyToPrepare;
+  if Result then
+  begin
+    for I := 0 to Pred(SignalDeviceList.Count) do
+    begin
+{      ShuntingSignals[I].SetState(siLocalArea); }
+    end;
+    SetState(laPrepared);
+  end;
+end;
+
+procedure TLocalArea.BreakCancellation;
+begin
+  fUnlockTimer := 0;
+  LocalAreaState := laDown;
+end;
+
+function TLocalArea.ButtonsIsOff: Boolean;
+begin
+  Result := not GetStateOr(laButton1Pressed) and (GetStateOr(laNonRouting) or not GetStateOr(laButton2Pressed));
+end;
+
+function TLocalArea.CanDeactivate(B: Boolean): Boolean;
+begin
+  if HasNextLocalArea then
+  begin
+    with NextLocalArea do
+    begin
+      Result := (not Activated) or CanDeactivate(B);
+    end;
+  end else
+  begin
+    Result := Activated and (B or SectionList.IsFree);
+  end;
+{  Environment.Violations.AddViolationFmt('Вариант %s %s', [Caption, BoolToStr(Result)]); }
+end;
+
+procedure TLocalArea.CloseSignals;
+var
+  I: Integer;
+begin
+  for I := 0 to Pred(SignalDeviceList.Count) do
+  begin
+    with SignalDeviceList[I] do
+    begin
+{      ClearState(siLocalAreaActivated); }
+{      CloseLamps; }
+    end;
+  end;
+end;
+
+constructor TLocalArea.Create(O: TFlaggedObject);
+begin
+  inherited Create(O);
+  fSignalDeviceList := TSignalDeviceList.Create(nil);
+  SignalDeviceList.AssignItemsFlaggedObjectList(MainModel.SignalDeviceList);
+end;
+
+procedure TLocalArea.Deactivate(B: Boolean);
+begin
+  if Activated and CanDeactivate(B) then
+  begin
+    if HasNextLocalArea and NextLocalArea.Activated then
+    begin
+      NextLocalArea.Deactivate(B);
+    end;
+    CloseSignals;
+    LocalAreaState := laDown;
+    if HasSwitchTower then
+    begin
+      if HasPreviousLocalArea then
+      begin
+        SwitchTower.LocalArea := PreviousLocalArea;
+      end else
+      begin
+        SwitchTower.LocalArea := nil;
+        //Game.Communicator.Talks.InvalidateWorkerLists(Worker);
+      end;
+    end;
+  end;
+end;
+
+destructor TLocalArea.Destroy;
+begin
+  FreeAndNil(fSignalDeviceList);
+  inherited Destroy;
+end;
+
+function TLocalArea.FullCaption: String;
+begin
+  Result := Caption;
+  if HasSwitchTower then
+  begin
+    Result := Format('%s Вариант %s', [SwitchTower.Caption, Result]);
+  end;
+end;
+
+function TLocalArea.GetNextLocalArea: TLocalArea;
+begin
+  Result := MainModel.LocalAreaList[fNextLocalArea];
+end;
+
+function TLocalArea.GetPreviousLocalArea: TLocalArea;
+begin
+  Result := MainModel.LocalAreaList[fPreviousLocalArea];
+end;
+
+function TLocalArea.GetSwitchTower: TSwitchTower;
+begin
+  Result := MainModel.SwitchTowerList[fSwitchTower];
+end;
+
+function TLocalArea.HasNextLocalArea: Boolean;
+begin
+  Result := (fNextLocalArea > -1);
+end;
+
+function TLocalArea.HasPreviousLocalArea: Boolean;
+begin
+  Result := (fPreviousLocalArea > -1);
+end;
+
+function TLocalArea.HasSwitchTower: Boolean;
+begin
+  Result := (fSwitchTower > -1);
+end;
+
+function TLocalArea.HighestLocalArea: TLocalArea;
+begin
+  Result := Self;
+  if HasSwitchTower and SwitchTower.HasLocalArea then
+  begin
+    Result := SwitchTower.LocalArea;
+  end;
+end;
+
+function TLocalArea.IsReady: Boolean;
+var
+  I: Integer;
+begin
+  Result := SectionList.IsFree;
+  if Result then
+  begin
+    with RelayStateList do
+    begin
+      for I := 0 to Pred(Count) do
+      begin
+        with Items[I] do
+        begin
+{          Result := ((NeededState = ssNothing) or InState);
+          if not Result then
+          begin
+            Break;
+          end; }
+        end;
+      end;
+    end;
+  end;
+end;
+
+function TLocalArea.IsReadyToPrepare: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to Pred(SignalDeviceList.Count) do
+  begin
+    with SignalDeviceList[I] do
+    begin
+{      if GetStateOr(siRouteSetting or siRouteSettingStart or siLocalArea) or HasRouteInUse then
+      begin
+        Exit;
+      end; }
+    end;
+  end;
+  Result := True;
+end;
+
+function TLocalArea.LampRed: Boolean;
+begin
+  Result := MainStructure.LampSOrSM(Activated, LocalAreaState in [laRequest, laPrepare, laDown]);
+end;
+
+function TLocalArea.LampWhite: Boolean;
+begin
+  Result := MainStructure.LampSOrSM(LocalAreaState in [laOpened, laCancellation, laIR],
+  LocalAreaState in [laPrepare, laDown]);
+end;
+
+procedure TLocalArea.LoadFromXml(Node: TDOMNode);
+begin
+  inherited LoadFromXml(Node);
+  fLocalAreaState := TLocalAreaStates(ReadAttributeInteger(Node, 'LocalAreaState'));
+  fSwitchTower := ReadAttributeInteger(Node, 'SwitchTower', -1);
+  fPreviousLocalArea := ReadAttributeInteger(Node, 'PreviousLocalArea', -1);
+  fNextLocalArea := ReadAttributeInteger(Node, 'NextLocalArea', -1);
+  fUnlockTimer := ReadAttributeFloat(Node, 'UnlockTimer', 0);
+  ClassRegister.CheckAndLoadObject(SignalDeviceList, Node);
+end;
+
+procedure TLocalArea.Lock;
+var
+  I: Integer;
+begin
+  with RelayStateList do
+  begin
+    for I := 0 to Pred(Count) do
+    begin
+      with Items[I]{, Switch} do
+      begin
+{        LocalArea := Self; }
+{        SendCommand(ssNothing); }
+        if NeededState = ssNothing then
+        begin
+{          SetState(swCanSwitchingByLocalArea); }
+        end;
+      end;
+    end;
+  end;
+  SectionList.AllIfThenState(True, seLocalArea);
+end;
+
+procedure TLocalArea.ManualUnlock;
+begin
+  if (LocalAreaState in [laOpened, laDown]) and ButtonsIsOff then
+  begin
+    if Activated then
+    begin
+      Deactivate(True);
+    end;
+    StartCancellation(laIR);
+  end;
+end;
+
+procedure TLocalArea.OpenSignals;
+var
+  I: Integer;
+{  R: TRoute; }
+begin
+  if Activated then
+  begin
+    for I := 0 to Pred(SignalDeviceList.Count) do
+    begin
+      with SignalDeviceList[I] do
+      begin
+{        if HasTimeTableLineFrom then
+        begin
+          if not TimeTableLineFrom.StationTrackEndBySwitchTower(Self.SwitchTower).GetStateOr(steBarrierPermitted) then
+          begin
+            SetState(siLocalAreaActivated);
+          end;
+          if TimeTableLineFrom.StationTrackEndBySwitchTower(SwitchTower).CheckPreventionSwitchList and HasSectionFrom then
+          begin
+            SectionFrom.CloseRouteSignal;
+          end;
+        end;
+        R := RouteOnSwitches(rtRouteShunting);
+        if Assigned(R) and R.GetStateOr(rtOpenAsLocalArea) then
+        begin
+          LampsOn;
+        end else
+        begin
+          CloseLamps;
+        end; }
+      end;
+    end;
+    if HasPreviousLocalArea then
+    begin
+      PreviousLocalArea.OpenSignals;
+    end;
+  end;
+end;
+
+procedure TLocalArea.Perception;
+begin
+  InverseState(laButton2Pressed or laButton2NotPressed);
+end;
+
+function TLocalArea.PreviousActivated: Boolean;
+begin
+  Result := (not HasPreviousLocalArea) or PreviousLocalArea.Activated;
+end;
+
+procedure TLocalArea.Run;
+begin
+  case LocalAreaState of
+  laNone:
+    begin
+      if GetStateOr(laButton2Pressed) then
+      begin
+        LocalAreaState := laRequest;
+      end;
+    end;
+  laRequest:
+    begin
+      if ButtonsIsOff then
+      begin
+        LocalAreaState := laNone;
+      end else
+      begin
+{        if GetStateOr(laButton1Pressed) and TracksIsReady and PreviousActivated and IsFree
+        and SwitchList.HandlesInCenter and BlockSignals then
+        begin
+          SwitchList.SendCommands;
+          LocalAreaState := laPrepare;
+        end; }
+      end;
+    end;
+  laPrepare:
+    begin
+      if ButtonsIsOff then
+      begin
+{        SwitchList.BreakCommands; }
+        UnblockSignals;
+      end else
+      begin
+        Activate;
+      end;
+    end;
+  laOpened:
+    begin
+      if not GetStateAnd(laButton1Pressed or laButton2Pressed) then
+      begin
+        Deactivate(False);
+      end;
+    end;
+  laDown:
+    begin
+      if GetStateAnd(laButton1Pressed or laButton2Pressed) then
+      begin
+        Activate;
+      end else
+      begin
+{        if ButtonsIsOff and SectionsInRoute.IsFree and SwitchList.HasControl
+        and ((not HasNextLocalArea) or (NextLocalArea.LocalAreaState in [laNone, laCancellation, laIR]))
+        and ((not HasPreviousLocalArea) or PreviousLocalArea.IsReady) then
+        begin
+          StartCancellation(laCancellation);
+        end; }
+      end;
+    end;
+  laCancellation:
+    begin
+      if Environment.Came(UnlockTimer) then
+      begin
+        Unlock;
+      end else
+      begin
+        if not SectionList.IsFree then
+        begin
+          BreakCancellation;
+        end;
+      end;
+    end;
+  laIR:
+    begin
+      if Environment.Came(UnlockTimer) then
+      begin
+        Unlock;
+      end;
+    end;
+  end;
+end;
+
+function TLocalArea.SaveToXML(XML: TXMLDocument; Node: TDOMNode): TDOMElement;
+begin
+  Result := inherited SaveToXML(XML, Node);;
+  WriteAttributeInteger(Result, 'LocalAreaState', Ord(fLocalAreaState));
+  WriteAttributeInteger(Result, 'SwitchTower', fSwitchTower);
+  WriteAttributeInteger(Result, 'PreviousLocalArea', fPreviousLocalArea);
+  WriteAttributeInteger(Result, 'NextLocalArea', fNextLocalArea);
+  WriteAttributeFloat(Result, 'UnlockTimer', fUnlockTimer);
+  SignalDeviceList.SaveToXML(XML, Result);
+end;
+
+procedure TLocalArea.StartCancellation(S: TLocalAreaStates);
+begin
+  //fUnlockTimer := Environment.TimeIntervalInSeconds(Pult.Interval60Sec);
+  LocalAreaState := S;
+end;
+
+function TLocalArea.TracksIsReady: Boolean;
+var
+  I: Integer;
+begin
+  Result := False;
+  for I := 0 to Pred(SignalDeviceList.Count) do
+  begin
+    with SignalDeviceList[I] do
+    begin
+{      if HasSectionFrom then
+      begin
+        with SectionFrom do
+        begin
+          if HasTimeTableLine and TimeTableLine.GetStateOr(tlBarrier1) or GetStateOr(seRoute) then
+          begin
+            Exit;
+          end;
+        end;
+      end; }
+    end;
+  end;
+  Result := True;
+end;
+
+procedure TLocalArea.UnblockSignals;
+var
+  I: Integer;
+begin
+  for I := 0 to Pred(SignalDeviceList.Count) do
+  begin
+{    ShuntingSignals[I].ClearState(siLocalArea); }
+  end;
+  ClearState(laPrepared);
+  LocalAreaState := laNone;
+end;
+
+procedure TLocalArea.Unlock;
+var
+  I: Integer;
+{  S: TSwitchState; }
+begin
+  with RelayStateList do
+  begin
+    for I := 0 to Pred(Count) do
+    begin
+      with Items[I] do
+      begin
+{        S := nil;
+        if HasPreviousLocalArea then
+        begin
+          S := PreviousLocalArea.SwitchList.FindSwitchGetState(Switch);
+        end;
+        with Switch do
+        begin
+          ClearState(swCanSwitchingByLocalArea);
+          if not Assigned(S) then
+          begin
+            LocalArea := nil;
+            SendCommand(ssNothing);
+            CheckHandle;
+          end;
+        end; }
+      end;
+    end;
+  end;
+  SectionList.AllIfThenState(False, seLocalArea);
+  fUnlockTimer := 0;
+  UnblockSignals;
+end;
+
+function TLocalArea.Worker: TWorker;
+begin
+  Result := nil;
+  if HasSwitchTower then
+  begin
+    Result := SwitchTower.Worker;
+  end;
+end;
+
+////////////////////////////////////////////////////////////////////////////////
+
+20240222 Заготовка для грузов
+
+////////////////////////////////////////////////////////////////////////////////
+
+    <Cargo ID="" Flags="$0000" Name="" VehicleClassSet="" NameShort=""
+    NameLong=""/>

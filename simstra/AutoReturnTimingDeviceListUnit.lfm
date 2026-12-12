@@ -1,0 +1,50 @@
+object AutoReturnTimingDeviceListForm: TAutoReturnTimingDeviceListForm
+  Left = 2417
+  Height = 328
+  Top = 162
+  Width = 488
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/AutoReturnTimingDeviceListForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Стрелки с автовозвратом'
+  ClientHeight = 328
+  ClientWidth = 488
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object AutoReturnTimingDeviceListBox: TListBox
+    Left = 16
+    Height = 240
+    Top = 16
+    Width = 456
+    Color = clBlack
+    DoubleBuffered = True
+    ExtendedSelect = False
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnDrawItem = AutoReturnTimingDeviceListBoxDrawItem
+    ParentDoubleBuffered = False
+    ParentFont = False
+    ScrollWidth = 454
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 312
+    Height = 32
+    Top = 280
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+end

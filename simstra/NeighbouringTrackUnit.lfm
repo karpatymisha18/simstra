@@ -1,0 +1,78 @@
+object NeighbouringTrackForm: TNeighbouringTrackForm
+  Left = 2270
+  Height = 432
+  Top = 223
+  Width = 1048
+  HelpType = htKeyword
+  HelpKeyword = 'help/forms/NeighbouringTrackListForm.html'
+  BorderIcons = [biSystemMenu]
+  BorderStyle = bsSingle
+  Caption = 'Прилегающие перегоны'
+  ClientHeight = 432
+  ClientWidth = 1048
+  OnClose = FormClose
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  Position = poScreenCenter
+  LCLVersion = '2.0.12.0'
+  Scaled = False
+  object NeighbouringYardListBox: TListBox
+    Left = 16
+    Height = 192
+    Top = 16
+    Width = 1016
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnClick = NeighbouringYardListBoxClick
+    OnDrawItem = NeighbouringYardListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 1014
+    Style = lbOwnerDrawFixed
+    TabOrder = 0
+    TopIndex = -1
+  end
+  object CloseButton: TButton
+    Left = 872
+    Height = 32
+    Top = 384
+    Width = 160
+    Caption = 'Закрыть'
+    OnClick = CloseButtonClick
+    TabOrder = 1
+  end
+  object NeighbouringTrackListBox: TListBox
+    Left = 16
+    Height = 144
+    Top = 224
+    Width = 1016
+    Color = clBlack
+    Font.Color = 8388511
+    Font.Height = 16
+    Font.Name = 'DejaVu Sans Mono'
+    Font.Style = [fsBold]
+    IntegralHeight = True
+    ItemHeight = 23
+    OnClick = NeighbouringTrackListBoxClick
+    OnDrawItem = NeighbouringTrackListBoxDrawItem
+    ParentFont = False
+    ScrollWidth = 1014
+    Style = lbOwnerDrawFixed
+    TabOrder = 2
+    TopIndex = -1
+  end
+  object HighLightButton: TButton
+    Left = 16
+    Height = 32
+    Top = 384
+    Width = 160
+    Caption = 'Показать'
+    Enabled = False
+    OnClick = HighLightButtonClick
+    TabOrder = 3
+  end
+end

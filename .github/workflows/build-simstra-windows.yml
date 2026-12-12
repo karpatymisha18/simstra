@@ -24,8 +24,17 @@ jobs:
           if (-not $lazbuild) { throw 'lazbuild.exe was not found after installing Lazarus.' }
           $fpc = Get-ChildItem 'C:\lazarus' -Filter ppcx64.exe -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           if (-not $fpc) { throw '64-bit Free Pascal compiler ppcx64.exe was not found.' }
+          $fpcBin = Split-Path $fpc.FullName -Parent
           "LAZBUILD=$($lazbuild.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
           "FPCEXE=$($fpc.FullName)" | Out-File -FilePath $env:GITHUB_ENV -Append
+          $fpcBin | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Register local RS232 package
+        shell: pwsh
+        run: |
+          $package = Resolve-Path '.\simstra\rs232\rs232portpackage.lpk' -ErrorAction Stop
+          & $env:LAZBUILD "--add-package-link=$($package.Path)"
+          if ($LASTEXITCODE -ne 0) { throw "Could not register RS232PortPackage (exit code $LASTEXITCODE)" }
 
       - name: Build Win64 application
         shell: pwsh

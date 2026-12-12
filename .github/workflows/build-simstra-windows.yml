@@ -36,21 +36,28 @@ jobs:
           & $env:LAZBUILD --add-package-link $package.Path
           if ($LASTEXITCODE -ne 0) { throw "Could not register RS232PortPackage (exit code $LASTEXITCODE)" }
 
-      - name: Add Lazarus LazUtils source path
+      - name: Add Lazarus LazUtils unit path when available
         shell: pwsh
         run: |
           $unit = Get-ChildItem 'C:\lazarus\components\lazutils' -Filter 'lazutf8classes.pas' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
-          if (-not $unit) { throw 'LazUTF8Classes.pas was not found in the Lazarus LazUtils sources.' }
-          $project = (Resolve-Path '.\simstra\simstra.lpi').Path
-          [xml]$xml = Get-Content $project -Raw
-          $node = $xml.SelectSingleNode('//SearchPaths/OtherUnitFiles')
-          if (-not $node) { throw 'OtherUnitFiles search path was not found in simstra.lpi.' }
-          $paths = $node.GetAttribute('Value').Split(';', [StringSplitOptions]::RemoveEmptyEntries)
-          if ($paths -notcontains $unit.DirectoryName) {
-            $node.SetAttribute('Value', (($paths + $unit.DirectoryName) -join ';'))
-            $xml.Save($project)
+          if (-not $unit) {
+            $unit = Get-ChildItem 'C:\lazarus\components\lazutils' -Filter 'lazutf8classes.ppu' -Recurse -ErrorAction SilentlyContinue | Select-Object -First 1
           }
-          Write-Host "Added Lazarus unit source path: $($unit.DirectoryName)"
+          if ($unit) {
+            $project = (Resolve-Path '.\simstra\simstra.lpi').Path
+            [xml]$xml = Get-Content $project -Raw
+            $node = $xml.SelectSingleNode('//SearchPaths/OtherUnitFiles')
+            if (-not $node) { throw 'OtherUnitFiles search path was not found in simstra.lpi.' }
+            $paths = $node.GetAttribute('Value').Split(';', [StringSplitOptions]::RemoveEmptyEntries)
+            if ($paths -notcontains $unit.DirectoryName) {
+              $node.SetAttribute('Value', (($paths + $unit.DirectoryName) -join ';'))
+              $xml.Save($project)
+            }
+            Write-Host "Added Lazarus LazUtils unit path: $($unit.DirectoryName)"
+          } else {
+            Write-Warning 'LazUTF8Classes source and compiled unit were not found; continuing so the compiler can report the actual missing dependency.'
+            Get-ChildItem 'C:\lazarus\components\lazutils' -Directory -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName
+          }
 
       - name: Build Win64 application
         shell: pwsh

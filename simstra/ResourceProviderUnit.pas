@@ -1442,7 +1442,13 @@ end;
 procedure TSoundProvider.LoadFromXml(Node: TDOMNode);
 begin
   inherited LoadFromXml(Node);
+  {$IFDEF MSWINDOWS}
+  // The XML data is shared with Linux builds, but Windows uses the OpenAL
+  // Soft DLL name and ships the runtime beside simstra.exe.
+  fLibraryName := 'OpenAL32.dll';
+  {$ELSE}
   fLibraryName := ReadAttributeString(Node, 'LibraryName');
+  {$ENDIF}
 end;
 
 procedure TSoundProvider.LoadItemFromStream(S: TStream; ItemSize: Int64);

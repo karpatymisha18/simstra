@@ -436,12 +436,10 @@ end;
 function TMainForm.SelectedTerritory: TTerritory;
 begin
   Result := nil;
-  if TerritorySelected then
+  with TerritoriesListBox do
   begin
-    with TerritoriesListBox do
-    begin
+    if (ItemIndex >= 0) and (ItemIndex < Items.Count) then
       Result := Items.Objects[ItemIndex] as TTerritory;
-    end;
   end;
 end;
 
@@ -459,26 +457,36 @@ begin
 end;
 
 procedure TMainForm.StartButtonClick(Sender: TObject);
+var
+  T: TTerritory;
 begin
+  T := SelectedTerritory;
+  if not Assigned(T) then Exit;
+
   if StartingRadioGroup.ItemIndex = 0 then
   begin
     with SimulationOpenDialog do
     begin
-      InitialDir := SelectedTerritory.SimulationDirectoryName;
+      InitialDir := T.SimulationDirectoryName;
       if Execute then
-      begin
         LoadSimulation(FileName);
-      end;
     end;
   end else
   begin
-    LoadSimulation(Format('%s.xml',[SelectedTerritory.Caption]));
+    LoadSimulation(Format('%s.xml',[T.Caption]));
   end;
 end;
 
 function TMainForm.StartingPoint: TStartingPoint;
+var
+  T: TTerritory;
+  I: Integer;
 begin
-  Result := SelectedTerritory.StartingPointList[StartingPointsListBox.ItemIndex];
+  Result := nil;
+  T := SelectedTerritory;
+  I := StartingPointsListBox.ItemIndex;
+  if Assigned(T) and (I >= 0) and (I < T.StartingPointList.Count) then
+    Result := T.StartingPointList[I];
 end;
 
 procedure TMainForm.StartingRadioGroupClick(Sender: TObject);
@@ -508,11 +516,16 @@ begin
     StartingRadioGroup.Visible := B;
     StartButton.Enabled := B;
     GameCheckButton.Enabled := B;
+    StartingPointsListBox.Items.Clear;
+    StartingPointsListBox.ItemIndex := -1;
     if B then
     begin
       T.StartingPointList.FillObjectsList(StartingPointsListBox.Items, 1, nil);
-      StartingPointsListBox.ItemIndex := 0;
+      if StartingPointsListBox.Items.Count > 0 then
+        StartingPointsListBox.ItemIndex := 0;
     end;
+    StartButton.Enabled := B and
+      ((StartingRadioGroup.ItemIndex = 0) or (StartingPointsListBox.ItemIndex >= 0));
   end;
 end;
 
